@@ -469,7 +469,7 @@ Description: "Legal bases listed in Article 6(1) GDPR for documenting the assert
 CodeSystem: GDPRArt9CodeSystem
 Id: gdpr-art9-codesystem
 Title: "GDPR Article 9 Condition Code System"
-Description: "Codes representing selected conditions in Article 9(2) GDPR under which special categories of personal data may be processed."
+Description: "Codes representing the conditions in Article 9(2)(a)-(j) GDPR under which special categories of personal data may be processed."
 
 * ^status = #active
 * ^experimental = false
@@ -478,8 +478,20 @@ Description: "Codes representing selected conditions in Article 9(2) GDPR under 
 * #gdpr-art-9-2-a "Explicit Consent (Art. 9(2)(a))"
     "The data subject has given explicit consent to the processing for one or more specified purposes, subject to applicable legal limitations."
 
+* #gdpr-art-9-2-b "Employment and Social Protection Law (Art. 9(2)(b))"
+    "Processing is necessary for carrying out the obligations and exercising specific rights of the controller or of the data subject in the field of employment and social security and social protection law, as authorised by Union or Member State law or a collective agreement providing appropriate safeguards."
+
 * #gdpr-art-9-2-c "Vital Interests (Art. 9(2)(c))"
     "Processing is necessary to protect vital interests where the data subject is physically or legally incapable of giving consent."
+
+* #gdpr-art-9-2-d "Not-for-Profit Body (Art. 9(2)(d))"
+    "Processing is carried out in the course of its legitimate activities with appropriate safeguards by a foundation, association or any other not-for-profit body with a political, philosophical, religious or trade union aim, relates solely to its members, former members or persons in regular contact with it, and the data are not disclosed outside that body without the consent of the data subjects."
+
+* #gdpr-art-9-2-e "Manifestly Made Public (Art. 9(2)(e))"
+    "Processing relates to personal data which are manifestly made public by the data subject."
+
+* #gdpr-art-9-2-f "Legal Claims (Art. 9(2)(f))"
+    "Processing is necessary for the establishment, exercise or defence of legal claims or whenever courts are acting in their judicial capacity."
 
 * #gdpr-art-9-2-g "Substantial Public Interest (Art. 9(2)(g))"
     "Processing is necessary for reasons of substantial public interest on the basis of Union or Member State law and subject to appropriate safeguards."
@@ -496,7 +508,7 @@ Description: "Codes representing selected conditions in Article 9(2) GDPR under 
 ValueSet: GDPRArt9ConditionVS
 Id: gdpr-art9-condition-vs
 Title: "GDPR Article 9 Condition Value Set"
-Description: "Selected Article 9(2) GDPR conditions relevant to processing health data and other special categories of personal data in this implementation guide."
+Description: "All Article 9(2)(a)-(j) GDPR conditions under which health data and other special categories of personal data may be processed."
 
 * ^status = #active
 * ^experimental = false

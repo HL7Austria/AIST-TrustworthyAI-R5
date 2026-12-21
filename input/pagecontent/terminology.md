@@ -25,7 +25,7 @@ The Implementation Guide defines custom terminology where existing FHIR terminol
 | Code System | Codes | Value Set (Binding) | Used in |
 |---|---|---|---|
 | [GDPR Article 6 Legal Basis](CodeSystem-gdpr-art6-codesystem.html) | Art. 6(1)(a) to (f) | [GDPR Article 6 Legal Basis](ValueSet-gdpr-art6-legal-basis-vs.html) (required) | [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html) `authorization` |
-| [GDPR Article 9 Condition](CodeSystem-gdpr-art9-codesystem.html) | Art. 9(2)(a), (c), (g), (h), (i), (j) | [GDPR Article 9 Condition](ValueSet-gdpr-art9-condition-vs.html) (required) | [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html) `authorization` |
+| [GDPR Article 9 Condition](CodeSystem-gdpr-art9-codesystem.html) | Art. 9(2)(a)–(j) | [GDPR Article 9 Condition](ValueSet-gdpr-art9-condition-vs.html) (required) | [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html) `authorization` |
 {: .grid}
 
 ## European Health Data Space (EHDS)
