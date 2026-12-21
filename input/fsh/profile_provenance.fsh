@@ -40,24 +40,14 @@ Description: "A Provenance profile linking an AI-generated output to the contrib
 * authorization[gdprArt6Basis].concept.coding.system = "http://example.org/fhir/trust-ai-transparency/CodeSystem/gdpr-art6-codesystem"
 * authorization[gdprArt6Basis] from GDPRArt6LegalBasisVS (required)
 * authorization[gdprArt6Basis] ^short = "Legal basis under GDPR Article 6"
+* authorization[gdprArt6Basis] ^requirements = "GDPR Art. 6 | Legal Basis (General)"
 
 // LAW-01b (GDPR Art. 9 | Health Data Exception)
 * authorization[gdprArt9Condition].reference 0..0
 * authorization[gdprArt9Condition].concept 1..1
 * authorization[gdprArt9Condition].concept.coding 1..*
 * authorization[gdprArt9Condition].concept.coding.system = "http://example.org/fhir/trust-ai-transparency/CodeSystem/gdpr-art9-codesystem"
-
-* authorization[gdprArt6Basis] from GDPRArt6LegalBasisVS (required)
-* authorization[gdprArt9Condition] from  GDPRArt9ConditionVS (required)
-
-* authorization[gdprArt6Basis].reference 0..0
-* authorization[gdprArt9Condition].reference 0..0
-
-* authorization[gdprArt6Basis].concept 1..1
-* authorization[gdprArt9Condition].concept 1..1
-
-* authorization[gdprArt6Basis] ^short = "Legal basis under GDPR Article 6"
-* authorization[gdprArt6Basis] ^requirements = "GDPR Art. 6 | Legal Basis (General)"
+* authorization[gdprArt9Condition] from GDPRArt9ConditionVS (required)
 * authorization[gdprArt9Condition] ^short = "Condition under GDPR Article 9 for processing health data"
 * authorization[gdprArt9Condition] ^requirements = "GDPR Art. 9 | Health Data Exception"
 

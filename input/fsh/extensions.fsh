@@ -89,7 +89,7 @@ Description: "Records the documented validation status of the AI system, such as
 Context: DocumentReference
 * value[x] only CodeableConcept
 * value[x] 1..1
-* valueCodeableConcept from TrustAIClinicalValidationStatusVS (required)
+* valueCodeableConcept from TrustAIClinicalValidationStatusVS (extensible)
 
 
 // Used in: Trust_AIModelCard.extension[training]
@@ -131,7 +131,7 @@ Context: DocumentReference
 
 * extension[SecondaryUsePurpose].value[x] only CodeableConcept
 * extension[SecondaryUsePurpose].value[x] 1..1
-* extension[SecondaryUsePurpose].valueCodeableConcept from SecondaryUsePurposeVS (extensible)
+* extension[SecondaryUsePurpose].valueCodeableConcept from SecondaryUsePurposeVS (required)
 
 
 // Used in: Trust_AIModelCard.extension[privacy]
