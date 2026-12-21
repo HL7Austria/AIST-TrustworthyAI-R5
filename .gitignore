@@ -45,3 +45,6 @@ pnpm-debug.log*
 
 # PoC generated output
 /poc/output/
+
+# Working group meeting notes (Confluence exports, internal)
+doc/meetings/

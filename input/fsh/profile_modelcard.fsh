@@ -51,7 +51,8 @@ Description: "A DocumentReference profile representing technical documentation a
 * extension[privacy] ^requirements = "GDPR Art. 13 | Data Retention Period"
 
 * extension[clinicalValidationStatus] ^short = "Clinical validation status"
-* extension[clinicalValidationStatus] ^requirements = "TODO"
+// QUAL-01.3 (AI Act Art. 13(3)(b)(ii) | Clinical Validation Status)
+* extension[clinicalValidationStatus] ^requirements = "AI Act Art. 13(3)(b)(ii) | Tested & Validated Accuracy"
 
 // =======================================================
 // TECHNICAL DOCUMENTATION 

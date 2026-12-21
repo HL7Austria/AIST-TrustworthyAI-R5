@@ -1,6 +1,6 @@
 This page renders the requirement analysis that underlies this Implementation Guide. It traces every legal documentation requirement from the **EU AI Act**, the **GDPR**, and the **European Health Data Space (EHDS)** to the FHIR profile element that represents it.
 
-The content is taken from the project's documentation matrices (`doc/documentation_matrices.xlsx` in the source repository). The requirement texts are reproduced as they appear in the matrices. The *FHIR Mapping* and *Status* columns were added to link each requirement to this IG's artifacts.
+The content is taken from the project's documentation matrices (`doc/documentation_matrices.xlsx` in the source repository). The requirement texts are reproduced as they appear in the matrices. The *FHIR Mapping* and *Status* columns were added to link each requirement to this IG's artifacts. Requirements marked with † were added after the original analysis, in the HL7 Austria working group FHIR Trustworthy AI.
 
 ### How to Read This Page
 
@@ -18,10 +18,10 @@ Status legend:
 
 | Layer | Attributes | ✅ Covered | ⚠️ Partial | ❌ Not modelled |
 |---|---|---|---|---|
-| Static System Context | 36 | 30 | 6 | 0 |
-| AI Output Context | 12 | 10 | 1 | 1 |
+| Static System Context | 37 | 31 | 6 | 0 |
+| AI Output Context | 13 | 11 | 1 | 1 |
 | Clinical Decision Context (Human-in-the-Loop) | 9 | 6 | 3 | 0 |
-| **Total** | **57** | **46** | **10** | **1** |
+| **Total** | **59** | **48** | **10** | **1** |
 {: .grid}
 
 ### Requirements Matrix
@@ -48,7 +48,7 @@ High-level documentation requirements derived from the legal sources.
 | <a name="req-use-02"></a>**USE-02** | Purpose | AI Act Art. 13 (3) | Limitations & Contraindications | Specific scenarios or patient conditions where the AI must NOT be used. | Static | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html)<br/>_Details:_ [USE-02.1](#use-021), [USE-02.2](#use-022) | ⚠️ Partial |
 | <a name="req-use-03"></a>**USE-03** | Purpose | GDPR Art. 13(1) / AI Act Art. 13 (3) | Scope and Clinical Consequences | What clinical impact the AI's decision has on the patient. | Static | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html)<br/>_Details:_ [USE-03](#use-03) | ✅ Covered |
 | <a name="req-use-04"></a>**USE-04** | Purpose | GDPR Art. 5(1) | Case-Specific Indication | The actual clinical reason why the AI was used for this patient. | Dynamic | [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html)<br/>_Details:_ [USE-04](#use-04) | ✅ Covered |
-| <a name="req-qual-01"></a>**QUAL-01** | Performance | AI Act Art. 13(3) | Performance Metrics | Quantitative metrics and robustness and overall accuracy. | Static | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html)<br/>_Details:_ [QUAL-01.1](#qual-011), [QUAL-01.2](#qual-012) | ✅ Covered |
+| <a name="req-qual-01"></a>**QUAL-01** | Performance | AI Act Art. 13(3) | Performance Metrics | Quantitative metrics and robustness and overall accuracy. | Static | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html)<br/>_Details:_ [QUAL-01.1](#qual-011), [QUAL-01.2](#qual-012), [QUAL-01.3](#qual-013) † | ✅ Covered |
 | <a name="req-qual-02a"></a>**QUAL-02a** | Performance | AI Act Art. 10 | Training Data Info | Details on the dataset used for training, including its origin | Static | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html)<br/>_Details:_ [QUAL-02a](#qual-02a) | ✅ Covered |
 | <a name="req-qual-02b"></a>**QUAL-02b** | Performance | EHDS Art. 512 | Secondary Use Category & Permit | Identification of the data category and reference to the required Data Permit for training/validation. | Static | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html)<br/>_Details:_ [QUAL-02b](#qual-02b), [QUAL-02c](#qual-02c) | ✅ Covered |
 | <a name="req-qual-03"></a>**QUAL-03** | Performance | EHDS Art. 78 | Data Quality Label | A standardized label indicating the structural quality and representativeness of the training data. | Static | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html)<br/>_Details:_ [QUAL-03](#qual-03) | ⚠️ Partial |
@@ -68,6 +68,7 @@ High-level documentation requirements derived from the legal sources.
 | <a name="req-law-06"></a>**LAW-06** | Legal | GDPR Art. 13(2) | Data Retention Period | How long the generated data/images will be stored before deletion. | Static | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html)<br/>_Details:_ [LAW-06](#law-06) | ✅ Covered |
 | <a name="req-law-07"></a>**LAW-07** | Legal | AI Act Art. 86 | Right to Explanation | Flag indicating if the patient requested or was provided an individual explanation. | Dynamic | [Trust_AIPatientExplanation](StructureDefinition-trust-ai-patient-explanation.html)<br/>_Details:_ [LAW-07.1](#law-071), [LAW-07.2](#law-072), [LAW-07.3](#law-073) | ⚠️ Partial |
 | <a name="req-law-08"></a>**LAW-08** | Legal | AI Act Art. 12(3) | Log Integrity | Operation/Monitoring Log | Dynamic | [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html)<br/>_Details:_ [LAW-08](#law-08) | ⚠️ Partial |
+| <a name="req-law-09"></a>**LAW-09** † | Legal | AI Act Art. 50(2) | AI-Generated Output Marking | Machine-readable marking that the content of a resource was generated or manipulated by an AI system, so that it is detectable as AI-generated. | Dynamic | [TrustAIData](StructureDefinition-trust-ai-data.html)<br/>[Trust_AIObservation](StructureDefinition-trust-ai-observation.html)<br/>_Details:_ [LAW-09](#law-09) | ✅ Covered |
 {: .grid}
 
 ### Logical Data Models
@@ -104,6 +105,7 @@ Profiles in this layer: [Trust_AIDevice](StructureDefinition-trust-ai-device.htm
 | <a name="use-03"></a>**USE-03** | Scope and Clinical Consequences | 1..1 | Clinical impact the AI's decision has on the patient. | Clinical impact transparency. | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html): [`DocumentReference.description`](StructureDefinition-trust-ai-model-card-definitions.html#DocumentReference.description) | ✅ Covered |
 | <a name="qual-011"></a>**QUAL-01.1** | Metric Type Code | 1..* | Identifying the type of performance metric (e.g., Sensitivity, AUC). | Standardized evaluation. | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html): [`DocumentReference.extension:performance`](StructureDefinition-trust-ai-model-card-definitions.html#DocumentReference.extension:performance)<br/>_Sub-extension `metric.type` (TrustAIPerformanceMetricVS)._ | ✅ Covered |
 | <a name="qual-012"></a>**QUAL-01.2** | Metric Value | 1..* | The corresponding numeric value for the specific metric. | Quantitative system accuracy visibility. | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html): [`DocumentReference.extension:performance`](StructureDefinition-trust-ai-model-card-definitions.html#DocumentReference.extension:performance)<br/>_Sub-extension `metric.value` (Quantity)._ | ✅ Covered |
+| <a name="qual-013"></a>**QUAL-01.3** † | Clinical Validation Status | 1..1 | Value Set: clinically validated, not clinically validated, validation in progress, technical validation only. | Shows on which validation basis the stated performance metrics rest. | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html): [`DocumentReference.extension:clinicalValidationStatus`](StructureDefinition-trust-ai-model-card-definitions.html#DocumentReference.extension:clinicalValidationStatus)<br/>_Extension `ai-clinical-validation-status` (TrustAIClinicalValidationStatusVS)._ | ✅ Covered |
 | <a name="qual-02a"></a>**QUAL-02a** | Data Provenance Description | 1..1 | Details on the origin and distribution of the training dataset. | Data provenance, assessing training bias. | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html): [`DocumentReference.extension:training`](StructureDefinition-trust-ai-model-card-definitions.html#DocumentReference.extension:training)<br/>_Sub-extension `provenance`._ | ✅ Covered |
 | <a name="qual-02b"></a>**QUAL-02b** | EHDS Data Category | 0..* | Identification of the data category used for training. | EHDS secondary use compliance. | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html): [`DocumentReference.extension:training`](StructureDefinition-trust-ai-model-card-definitions.html#DocumentReference.extension:training)<br/>_Sub-extension `Category` (DataCategoryVS)._ | ✅ Covered |
 | <a name="qual-02c"></a>**QUAL-02c** | Training Data Permit Ref. | 0..* | Reference to the Data Permit ID used to access data for training. | Legal authorization tracking. | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html): [`DocumentReference.extension:training`](StructureDefinition-trust-ai-model-card-definitions.html#DocumentReference.extension:training)<br/>_Sub-extension `Permit` (Identifier)._ | ✅ Covered |
@@ -120,7 +122,7 @@ Profiles in this layer: [Trust_AIDevice](StructureDefinition-trust-ai-device.htm
 
 #### AI Output Context
 
-Profiles in this layer: [Trust_AIObservation](StructureDefinition-trust-ai-observation.html), [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html), [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html).
+Profiles in this layer: [TrustAIData](StructureDefinition-trust-ai-data.html), [Trust_AIObservation](StructureDefinition-trust-ai-observation.html), [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html), [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html).
 
 | ID | Logical Attribute | Card. | Description / Value Set | Rationale | FHIR Mapping | Status |
 |---|---|---|---|---|---|---|
@@ -136,6 +138,7 @@ Profiles in this layer: [Trust_AIObservation](StructureDefinition-trust-ai-obser
 | <a name="law-032"></a>**LAW-03.2** | Data Permit Reference | 0..1 | The unique ID of the permit issued by a Health Data Access Body (only required if Provenance is 'Secondary Use'). | Legal authorization tracking for secondary use of health data. | [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html): [`Provenance.extension:dataPermit`](StructureDefinition-trust-ai-provenance-definitions.html#Provenance.extension:dataPermit)<br/>_Complemented by `secondaryUsePurpose`._ | ✅ Covered |
 | <a name="law-05"></a>**LAW-05** | Patient Opt-Out Flag | 1..1 | Indicates if the specific patient has opted out of secondary use for their data. | Patient autonomy, enforcement of EHDS opt-out rights. | —<br/>_The Consent profile was removed; the patient opt-out is currently not represented._ | ❌ Not modelled |
 | <a name="law-08"></a>**LAW-08** | Log Integrity | 1..1 | Verification hash or cryptographic signature to ensure logs have not been tampered with. | Tamper-proof logging, ensuring accountability and non-repudiation. | [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html): [`AuditEvent.extension:logIntegrity`](StructureDefinition-trust-ai-machine-execution-audit-event-definitions.html#AuditEvent.extension:logIntegrity)<br/>_Extension `trust-ai-log-integrity` is 0..1, while the matrix requires 1..1._ | ⚠️ Partial |
+| <a name="law-09"></a>**LAW-09** † | AI Involvement Marking | 1..* | Value Set: TrustAIInvolvementVS (how an AI system was involved in the resource content). | Detectability of AI-generated content, transparency towards clinicians and patients. | [TrustAIData](StructureDefinition-trust-ai-data.html): [`meta.security:aiInvolvement`](StructureDefinition-trust-ai-data-definitions.html#Resource.meta.security:aiInvolvement)<br/>[Trust_AIObservation](StructureDefinition-trust-ai-observation.html): [`Observation.interpretation:aiGeneratedFlag`](StructureDefinition-trust-ai-observation-definitions.html#Observation.interpretation:aiGeneratedFlag)<br/>_Security label for any resource type; the specialized Observation also carries the flag in `interpretation`._ | ✅ Covered |
 {: .grid}
 
 #### Clinical Decision Context (Human-in-the-Loop)
@@ -170,5 +173,3 @@ The following attributes of the logical models are only partially covered or not
 - **HL-02.2** (System-Specific Training Flag): ⚠️ Partial. Extension `ai-system-training-status` is 0..1, while the matrix requires 1..1.
 - **HL-03.2** (Intervention Rationale): ⚠️ Partial. The conditional 1..1 (for override) is not yet enforced by an invariant.
 - **LAW-07.1** (Explanation Requested Flag): ⚠️ Partial. `about` identifies the decision to be explained; an explicit "explanation requested" flag is not modelled.
-
-In addition, the IG contains elements that go beyond the matrices, such as the AI-involvement flag in `Observation.interpretation` and the resource-independent [TrustAIData](StructureDefinition-trust-ai-data.html) security label.

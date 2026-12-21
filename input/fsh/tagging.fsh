@@ -27,4 +27,5 @@ pattern across different FHIR resource types.
 
 * meta.security[aiInvolvement] ^short =
     "Indicates how an AI system was involved in the resource content"
-// TODO: find the law for the nessesary mark
+// LAW-09 (AI Act Art. 50(2) | AI-Generated Output Marking)
+* meta.security[aiInvolvement] ^requirements = "AI Act Art. 50(2) | Machine-Readable Marking of AI-Generated Output"

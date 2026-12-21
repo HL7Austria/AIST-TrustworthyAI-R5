@@ -14,7 +14,7 @@ The requirements of [Article 15 of the EU AI Act](https://artificialintelligence
 
 ## Regulatory Foundations
 
-The profiles in this IG are derived from a structured [requirement analysis](requirements.html) of the **EU AI Act**, the **GDPR**, and the **European Health Data Space (EHDS)**. The analysis identifies 38 high-level documentation requirements in six categories:
+The profiles in this IG are derived from a structured [requirement analysis](requirements.html) of the **EU AI Act**, the **GDPR**, and the **European Health Data Space (EHDS)**. The analysis identifies 39 high-level documentation requirements in six categories:
 
 | Category | Prefix | Examples |
 |---|---|---|
@@ -23,19 +23,19 @@ The profiles in this IG are derived from a structured [requirement analysis](req
 | Performance | `QUAL` | Performance metrics, training data information, EHDS data category and permit, data quality |
 | Risks | `RISK` | Health, safety, and fundamental-rights risks |
 | Oversight | `HL` | Responsible human reviewer, qualification, type of intervention, oversight instructions |
-| Legal | `LAW` | GDPR legal basis, automated decision flag, primary/secondary use, third-country transfer, right to explanation, log integrity |
+| Legal | `LAW` | GDPR legal basis, automated decision flag, primary/secondary use, third-country transfer, right to explanation, log integrity, marking of AI-generated output |
 {: .grid}
 
-The requirements are refined into three logical data models, one per architectural layer, with 57 logical attributes and their multiplicities:
+The requirements are refined into three logical data models, one per architectural layer, with 59 logical attributes and their multiplicities:
 
 | Layer | Logical attributes | Implemented by |
 |---|---|---|
-| Static System Context | 36 | [Trust_AIDevice](StructureDefinition-trust-ai-device.html), [Trust_AIOrganization](StructureDefinition-trust-ai-organization.html), [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html) |
-| AI Output Context | 12 | [Trust_AIObservation](StructureDefinition-trust-ai-observation.html), [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html), [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html) |
+| Static System Context | 37 | [Trust_AIDevice](StructureDefinition-trust-ai-device.html), [Trust_AIOrganization](StructureDefinition-trust-ai-organization.html), [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html) |
+| AI Output Context | 13 | [TrustAIData](StructureDefinition-trust-ai-data.html), [Trust_AIObservation](StructureDefinition-trust-ai-observation.html), [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html), [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html) |
 | Clinical Decision Context | 9 | [Trust_AIHumanOversightAssessment](StructureDefinition-trust-ai-human-oversight.html), [Trust_AIPractitionerRole](StructureDefinition-trust-ai-practitionerrole.html), [Trust_AIPatientExplanation](StructureDefinition-trust-ai-patient-explanation.html) |
 {: .grid}
 
-46 of the 57 attributes are fully covered by a dedicated profile element and 10 are partially covered. One, the patient opt-out flag (LAW-05), is not yet modelled.
+48 of the 59 attributes are fully covered by a dedicated profile element and 10 are partially covered. One, the patient opt-out flag (LAW-05), is not yet modelled.
 
 The complete requirements matrix, the logical data models, the element-level mapping, and the open points are on the **[Requirements Traceability](requirements.html)** page. Each profile page also lists the requirements it implements.
 
