@@ -7,7 +7,7 @@ The IG defines custom extensions where the FHIR core specification does not suff
 | Extension | Used in | Value | Requirement |
 |---|---|---|---|
 | [Model Card Reference](StructureDefinition-ext-model-card.html) | [Trust_AIDevice](StructureDefinition-trust-ai-device.html) | Reference to the [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html) | – |
-| [EU Conformity Declaration Reference](StructureDefinition-trust-ai-conformity-reference.html) | [Trust_AIDevice](StructureDefinition-trust-ai-device.html) | Reference to the EU Declaration of Conformity (DocumentReference) | [SYS-03a](requirements.html#sys-03a) |
+| [Conformity Declaration Reference](StructureDefinition-trust-ai-conformity-reference.html) | [Trust_AIDevice](StructureDefinition-trust-ai-device.html) | Reference to the EU Declaration of Conformity (DocumentReference) | [SYS-03a](requirements.html#sys-03a) |
 | [Third-Country Data Transfer](StructureDefinition-third-country-data-transfer.html) | [Trust_AIDevice](StructureDefinition-trust-ai-device.html) | `transferFlag` (boolean), `destinationCountry` (ISO 3166 code) | [LAW-04.1](requirements.html#law-041), [LAW-04.2](requirements.html#law-042) |
 | [Trust AI DPIA Reference](StructureDefinition-trust-ai-dpia-reference.html) | [Trust_AIOrganization](StructureDefinition-trust-ai-organization.html) | Reference to the DPIA document (DocumentReference) | [SYS-09](requirements.html#sys-09) |
 | [AI Performance Metrics](StructureDefinition-ai-performance-metrics.html) | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html) | `metric` (`type`, `value`), `biasDisclosure` | [QUAL-01.1](requirements.html#qual-011), [QUAL-01.2](requirements.html#qual-012), [QUAL-04](requirements.html#qual-04) |

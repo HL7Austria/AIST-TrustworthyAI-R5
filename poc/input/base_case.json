@@ -138,10 +138,10 @@
     "qmsCertification": "Synthetic QMS certification reference for PoC purposes.",
     "modelCardId": "modelcard-riskassist-ai",
     "conformityDeclaration": {
-      "id": "eu-conformity-declaration",
-      "title": "EU Declaration of Conformity: RiskAssist AI",
+      "id": "conformity-declaration",
+      "title": "Declaration of Conformity: RiskAssist AI",
       "contentType": "application/pdf",
-      "url": "https://fh-ooe.at/fhir/trust-ai-transparency/riskassist/eu-conformity-declaration"
+      "url": "https://fh-ooe.at/fhir/trust-ai-transparency/riskassist/conformity-declaration"
     },
     "dataTransfer": {
       "crossBorderTransfer": false,

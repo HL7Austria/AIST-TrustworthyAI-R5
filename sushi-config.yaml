@@ -197,7 +197,7 @@ groups:
       - Organization/dr-organization
       - PractitionerRole/dr-practitioner-role
       - Device/dr-ai-device
-      - DocumentReference/eu-conformity-declaration-2
+      - DocumentReference/conformity-declaration-2
       - DocumentReference/dr-model-card
       - Observation/dr-input-observation
       - DiagnosticReport/dr-ai-diagnostic-report
@@ -215,7 +215,7 @@ groups:
       - Organization/organization-examplemed
       - Encounter/encounter-001
       - Device/device-riskassist-ai
-      - DocumentReference/eu-conformity-declaration
+      - DocumentReference/conformity-declaration
       - DocumentReference/modelcard-riskassist-ai
       - PractitionerRole/practitionerrole-reviewer-001
       - Observation/sc-01-ai-only-observation-temperature-001

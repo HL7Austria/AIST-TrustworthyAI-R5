@@ -105,6 +105,6 @@ Description: "A Device profile representing an AI system or software component, 
 // =======================================================
 // SYS-03a (AI Act Art. 47 | EU Conformity Declaration): Reference on the EU Conformity Declaration
 // =======================================================
-* extension contains EUConformityDeclarationReference named conformityDeclaration 1..1 MS
+* extension contains ConformityDeclarationReference named conformityDeclaration 1..1 MS
 * extension[conformityDeclaration] ^short = "Reference to the EU Conformity Declaration"
 * extension[conformityDeclaration] ^requirements = "AI Act Art. 47 | EU Conformity Declaration"

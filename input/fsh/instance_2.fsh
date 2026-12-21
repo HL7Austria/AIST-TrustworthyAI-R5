@@ -81,12 +81,12 @@ Description: "The AI system that generates the diagnostic report from the patien
 * property[targetPopulation][0].valueCodeableConcept.text = "Adult patients"
 * extension[dataTransfer].extension[transferFlag].valueBoolean = false
 * extension[modelCard].valueReference = Reference(dr-model-card)
-* extension[conformityDeclaration].valueReference = Reference(eu-conformity-declaration-2)
+* extension[conformityDeclaration].valueReference = Reference(conformity-declaration-2)
 
-Instance: eu-conformity-declaration-2
+Instance: conformity-declaration-2
 InstanceOf: DocumentReference
 Usage: #example
-Title: "EU Conformity Declaration"
+Title: "Declaration of Conformity"
 Description: "The conformity declaration document for the AI device used in this diagnostic report scenario."
 * status = #current
 * content.attachment = conformity-declaration-attachment-2

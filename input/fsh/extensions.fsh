@@ -290,9 +290,9 @@ Context: Organization
 
 
 // SYS-03a (AI Act Art. 47): Reference on the EU Conformity Declaration: The EU declaration of conformity shall identify the high-risk AI system for which it has been drawn up
-Extension: EUConformityDeclarationReference
+Extension: ConformityDeclarationReference
 Id: trust-ai-conformity-reference
-Title: "EU Conformity Declaration Reference"
+Title: "Conformity Declaration Reference"
 Description: "The EU declaration of conformity shall identify the high-risk AI system."
 Context: Device
 * value[x] only Reference(DocumentReference)

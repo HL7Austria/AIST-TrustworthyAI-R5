@@ -112,17 +112,17 @@ Description: "Synthetic AI system for NEWS2-inspired early-warning risk assessme
 * note[1].text = "AI-assisted early warning risk assessment based on synthetic NEWS2-inspired vital parameters."
 * extension[dataTransfer].extension[transferFlag].valueBoolean = false
 * extension[modelCard].valueReference = Reference(modelcard-riskassist-ai)
-* extension[conformityDeclaration].valueReference = Reference(eu-conformity-declaration)
+* extension[conformityDeclaration].valueReference = Reference(conformity-declaration)
 * property[ceMark].valueBoolean = true
 * property[notifiedBody].valueString = "NB-0000"
 * property[expectedLifetime].valueQuantity = 5 'a' "years"
 * property[intendedPurpose].valueString = "Supportive risk stratification in acute care settings"
 * property[targetPopulation][0].valueCodeableConcept.text = "Adult patients with suspected infection in an acute care setting"
 
-Instance: eu-conformity-declaration
+Instance: conformity-declaration
 InstanceOf: DocumentReference
 Usage: #example
-Title: "EU Conformity Declaration"
+Title: "Declaration of Conformity"
 * status = #current
 * content.attachment = conformity-declaration-attachment
 

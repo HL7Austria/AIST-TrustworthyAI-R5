@@ -31,7 +31,7 @@ The following resources represent Use Case 2 in this IG. All of them belong to t
 | Clinical context | Input Observation | – | [dr-input-observation](Observation-dr-input-observation.html) |
 | Static System Context | AI System | [Trust_AIDevice](StructureDefinition-trust-ai-device.html) | [dr-ai-device](Device-dr-ai-device.html) |
 | Static System Context | Model Card | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html) | [dr-model-card](DocumentReference-dr-model-card.html) |
-| Static System Context | EU Conformity Declaration | – | [eu-conformity-declaration-2](DocumentReference-eu-conformity-declaration-2.html) |
+| Static System Context | Declaration of Conformity | – | [conformity-declaration-2](DocumentReference-conformity-declaration-2.html) |
 | Static System Context | Responsible Organization | [Trust_AIOrganization](StructureDefinition-trust-ai-organization.html) | [dr-organization](Organization-dr-organization.html) |
 | AI Output Context | AI Output | DiagnosticReport, tagged as described by [TrustAIData](StructureDefinition-trust-ai-data.html) | [dr-ai-diagnostic-report](DiagnosticReport-dr-ai-diagnostic-report.html) |
 | AI Output Context | Execution Trace | [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html) | [dr-ai-audit-event](AuditEvent-dr-ai-audit-event.html) |
