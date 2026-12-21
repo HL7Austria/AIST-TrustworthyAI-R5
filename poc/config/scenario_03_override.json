@@ -10,7 +10,7 @@
     "enabled": true,
     "mode": "human-override",
     "reviewedAt": "2026-03-01T10:20:00Z",
-    "reviewerId": "practitionerrole-reviewer-001",
+    "reviewerId": "practitioner-001",
     "overrideDecision": {
       "riskCategory": "elevated-risk",
       "recommendation": "Clinical review recommended"

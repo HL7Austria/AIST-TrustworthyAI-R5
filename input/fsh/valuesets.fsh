@@ -71,6 +71,34 @@ Description: "Human oversight actions that may be documented in relation to an A
 
 
 // ============================================================================
+// QUALIFICATION TYPE
+// Used in: Trust_AIPractitioner.qualification.code (example binding);
+// the aiSystemTraining slice fixes the code by pattern.
+// ============================================================================
+
+CodeSystem: TrustAIQualificationTypeCodeSystem
+Id: trust-ai-qualification-type-cs
+Title: "Trust AI Qualification Type Code System"
+Description: "Codes for qualifications of a human overseer that relate to AI systems."
+
+* ^status = #active
+* ^experimental = false
+* ^caseSensitive = true
+
+* #ai-system-training "AI System-Specific Training"
+    "The practitioner has completed training specific to the referenced AI system, which enables them to understand its capacities and limitations and to oversee its output."
+
+ValueSet: TrustAIQualificationTypeVS
+Id: trust-ai-qualification-type-vs
+Title: "Trust AI Qualification Type Value Set"
+Description: "Example codes for qualifications of a human overseer that relate to AI systems."
+
+* ^status = #active
+* ^experimental = false
+* include codes from system TrustAIQualificationTypeCodeSystem
+
+
+// ============================================================================
 // AI PERFORMANCE METRICS
 // Used in: AIPerformanceMetrics extension within Trust_AIModelCard.
 // ValueSet use: binding for the coded metric type; the metric value is recorded
@@ -111,7 +139,7 @@ Description: "Performance characteristics that may be documented for an AI syste
 // ============================================================================
 // CLINICAL VALIDATION STATUS
 // Used in: AIClinicalValidationStatus extension within Trust_AIModelCard.
-// ValueSet use: required binding for the documented validation status.
+// ValueSet use: extensible binding for the documented validation status.
 // ============================================================================
 
 CodeSystem: TrustAIClinicalValidationStatusCodeSystem

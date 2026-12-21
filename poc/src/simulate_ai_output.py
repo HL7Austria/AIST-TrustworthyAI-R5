@@ -299,7 +299,7 @@ def create_patient_explanation_metadata(
         ),
         "profileTarget": "Trust_AIPatientExplanation",
         "subjectId": base_case["patient"]["id"],
-        "senderId": base_case["humanReviewer"]["practitionerRole"]["id"],
+        "senderId": base_case["humanReviewer"]["practitioner"]["id"],
         "requested": explanation_config["requested"],
         "provided": explanation_config["provided"],
         "sentAt": explanation_config["sentAt"],

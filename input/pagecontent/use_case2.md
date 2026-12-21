@@ -2,7 +2,7 @@
 
 | **Element** | **Description** |
 |---|---|
-| **Actor** | [Example Diagnostic Center](Organization-dr-organization.html), the simulated [DiagnosticAssist AI](Device-dr-ai-device.html) diagnostic support system and a [human reviewer](PractitionerRole-dr-practitioner-role.html) |
+| **Actor** | [Example Diagnostic Center](Organization-dr-organization.html), the simulated [DiagnosticAssist AI](Device-dr-ai-device.html) diagnostic support system and a [human reviewer](Practitioner-dr-practitioner.html) |
 | **Description** | DiagnosticAssist AI analyses a patient's laboratory result (C-reactive protein) and generates a draft diagnostic report. The AI output is represented as a standard FHIR DiagnosticReport that is marked as AI-generated, instead of a dedicated Trust AI output profile. A human reviewer validates the report before the patient is informed about the AI involvement. |
 | **Trigger** | A laboratory result for the patient is available and submitted to DiagnosticAssist AI for diagnostic assessment. |
 | **Preconditions** | The patient and the input observation are available as structured clinical data, the DiagnosticAssist AI system is registered with its model card and conformity declaration, and the responsible organization and human reviewer are configured. |
@@ -36,7 +36,7 @@ The following resources represent Use Case 2 in this IG. All of them belong to t
 | AI Output Context | AI Output | DiagnosticReport, tagged as described by [TrustAIData](StructureDefinition-trust-ai-data.html) | [dr-ai-diagnostic-report](DiagnosticReport-dr-ai-diagnostic-report.html) |
 | AI Output Context | Execution Trace | [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html) | [dr-ai-audit-event](AuditEvent-dr-ai-audit-event.html) |
 | AI Output Context | Provenance | [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html) | [dr-ai-provenance](Provenance-dr-ai-provenance.html) |
-| Clinical Decision Context | Human Reviewer | [Trust_AIPractitionerRole](StructureDefinition-trust-ai-practitionerrole.html) | [dr-practitioner-role](PractitionerRole-dr-practitioner-role.html), [dr-practitioner](Practitioner-dr-practitioner.html) |
+| Clinical Decision Context | Human Reviewer | [Trust_AIPractitioner](StructureDefinition-trust-ai-practitioner.html) | [dr-practitioner](Practitioner-dr-practitioner.html) |
 | Clinical Decision Context | Human Oversight | [Trust_AIHumanOversightAssessment](StructureDefinition-trust-ai-human-oversight.html) | [dr-human-assessment](ArtifactAssessment-dr-human-assessment.html) |
 | Clinical Decision Context | Patient Explanation | [Trust_AIPatientExplanation](StructureDefinition-trust-ai-patient-explanation.html) | [dr-patient-communication](Communication-dr-patient-communication.html) |
 {: .grid}

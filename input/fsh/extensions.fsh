@@ -237,19 +237,17 @@ Context: Provenance
 // 5. HUMAN OVERSIGHT AND TRAINING EXTENSIONS
 // =============================================================================
 
-// Used in: Trust_AIPractitionerRole or a referenced PractitionerRole
-// Resource: PractitionerRole
-// Purpose: Records whether the person acting in a defined professional role
-// has documented system-specific training for the relevant AI system.
-//
-// Note: The Boolean value does not identify the training course, date,
-// provider, scope, or expiry. These details would require additional modelling.
-Extension: AISystemTrainingStatus
-Id: ai-system-training-status
-Title: "AI System-Specific Training Status"
-Description: "Records whether the practitioner acting in the documented role has completed training specific to the relevant AI system."
-Context: PractitionerRole
-* value[x] only boolean
+// Used in: Trust_AIPractitioner.qualification[aiSystemTraining]
+// Resource: Practitioner.qualification
+// Purpose: Names the AI system that a documented training qualification
+// applies to, so that the training can be checked against the system whose
+// output the practitioner reviewed.
+Extension: AITrainedSystem
+Id: trust-ai-trained-system
+Title: "AI Trained System"
+Description: "References the AI system for which the practitioner completed the system-specific training documented in this qualification."
+Context: Practitioner.qualification
+* value[x] only Reference(Trust_AIDevice)
 * value[x] 1..1
 
 

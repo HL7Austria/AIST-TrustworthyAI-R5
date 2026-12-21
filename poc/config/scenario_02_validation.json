@@ -7,7 +7,7 @@
     "enabled": true,
     "mode": "human-validation",
     "reviewedAt": "2026-03-01T10:20:00Z",
-    "reviewerId": "practitionerrole-reviewer-001",
+    "reviewerId": "practitioner-001",
     "rationale": "The simulated AI output was reviewed and accepted."
   },
   "patientExplanationConfig": {

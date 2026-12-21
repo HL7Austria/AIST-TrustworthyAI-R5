@@ -10,7 +10,7 @@ The Implementation Guide defines profiles covering the complete lifecycle of AI-
 | AI Output Context | [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html) | Provenance |
 | AI Output Context | [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html) | AuditEvent |
 | Clinical Decision Context | [Trust_AIHumanOversightAssessment](StructureDefinition-trust-ai-human-oversight.html) | ArtifactAssessment |
-| Clinical Decision Context | [Trust_AIPractitionerRole](StructureDefinition-trust-ai-practitionerrole.html) | PractitionerRole |
+| Clinical Decision Context | [Trust_AIPractitioner](StructureDefinition-trust-ai-practitioner.html) | Practitioner |
 | Clinical Decision Context | [Trust_AIPatientExplanation](StructureDefinition-trust-ai-patient-explanation.html) | Communication |
 | AI Involvement Marking | [TrustAIData](StructureDefinition-trust-ai-data.html) | any Resource |
 {: .grid}
@@ -93,9 +93,9 @@ These profiles document human oversight and patient communication.
 
 Represents the human review of an AI-generated output. It documents the reviewer, the oversight action (validation, override, or correction), the rationale, and any evidence shown to the reviewer.
 
-### [Trust_AIPractitionerRole](StructureDefinition-trust-ai-practitionerrole.html) (PractitionerRole)
+### [Trust_AIPractitioner](StructureDefinition-trust-ai-practitioner.html) (Practitioner)
 
-Represents the reviewing healthcare professional, the organization in which they perform the oversight role, their specialty, and whether they have completed training specific to the AI system.
+Represents the reviewing healthcare professional with their qualifications: the clinical specialty and, for each AI system they oversee, the completed system-specific training (when, until when, by whom, and for which Device).
 
 ### [Trust_AIPatientExplanation](StructureDefinition-trust-ai-patient-explanation.html) (Communication)
 

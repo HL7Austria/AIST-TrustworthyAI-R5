@@ -195,7 +195,6 @@ groups:
       - Patient/dr-patient
       - Practitioner/dr-practitioner
       - Organization/dr-organization
-      - PractitionerRole/dr-practitioner-role
       - Device/dr-ai-device
       - DocumentReference/conformity-declaration-2
       - DocumentReference/dr-model-card
@@ -217,7 +216,6 @@ groups:
       - Device/device-riskassist-ai
       - DocumentReference/conformity-declaration
       - DocumentReference/modelcard-riskassist-ai
-      - PractitionerRole/practitionerrole-reviewer-001
       - Observation/sc-01-ai-only-observation-temperature-001
       - Observation/sc-01-ai-only-observation-heart-rate-001
       - Observation/sc-01-ai-only-observation-respiratory-rate-001

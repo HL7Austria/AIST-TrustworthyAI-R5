@@ -3,8 +3,8 @@
 //
 // Use Case: DiagnosticAssist AI analyzes a patient's lab
 // result (C-reactive protein) and generates a draft
-// diagnostic report. A human reviewer (practitioner/
-// practitioner role) validates the AI output before it is
+// diagnostic report. A human reviewer (practitioner)
+// validates the AI output before it is
 // shared with the patient. The chain of resources below
 // links patient -> input observation -> AI device/model
 // card -> AI-generated DiagnosticReport -> provenance and
@@ -21,13 +21,17 @@ Description: "The patient who is the subject of the AI-generated diagnostic repo
 * birthDate = "1965-06-15"
 
 Instance: dr-practitioner
-InstanceOf: Practitioner
+InstanceOf: Trust_AIPractitioner
 Usage: #example
 Title: "Practitioner: Diagnostic Reviewer"
-Description: "The clinician who performs human oversight and validates the AI-generated diagnostic report."
+Description: "The clinician who performs human oversight and validates the AI-generated diagnostic report, trained for DiagnosticAssist AI."
 * name[0].family = "Reviewer"
 * name[0].given[0] = "Dana"
 * name[0].prefix[0] = "Dr."
+* qualification[0].code.text = "Specialist in Internal Medicine"
+* qualification[aiSystemTraining].period.start = "2026-02-01"
+* qualification[aiSystemTraining].issuer = Reference(dr-organization)
+* qualification[aiSystemTraining].extension[trainedSystem].valueReference = Reference(dr-ai-device)
 
 Instance: dr-organization
 InstanceOf: Trust_AIOrganization
@@ -44,17 +48,6 @@ Description: "The diagnostic center that owns and operates the AI system used to
 * contact[incident].name.text = "AI Incident Reporting Contact"
 * contact[incident].telecom[0].system = #email
 * contact[incident].telecom[0].value = "ai-incidents@diagnostic-center.example"
-
-Instance: dr-practitioner-role
-InstanceOf: Trust_AIPractitionerRole
-Usage: #example
-Title: "PractitionerRole: Diagnostic Reviewer"
-Description: "The role held by the practitioner when reviewing AI-generated diagnostic reports at the organization."
-* practitioner = Reference(dr-practitioner)
-* organization = Reference(dr-organization)
-* code[0].text = "Human AI reviewer"
-* specialty[0].text = "Internal Medicine"
-* extension[trainingStatus].valueBoolean = true
 
 Instance: dr-ai-device
 InstanceOf: Trust_AIDevice
@@ -198,7 +191,7 @@ Description: "The human oversight assessment recording the clinician's review an
 * workflowStatus = #published
 * artifactReference = Reference(dr-ai-diagnostic-report)
 * date = "2026-03-10T09:10:00Z"
-* content[0].author = Reference(dr-practitioner-role)
+* content[0].author = Reference(dr-practitioner)
 * content[0].classifier =
     TrustAIHumanOversightCodeSystem#human-validation "Human Validation"
 * content[0].summary =
@@ -211,7 +204,7 @@ Title: "Communication: Patient Explanation"
 Description: "The communication informing the patient about the AI's involvement in generating the diagnostic report and its subsequent human review."
 * status = #completed
 * subject = Reference(dr-patient)
-* sender = Reference(dr-practitioner-role)
+* sender = Reference(dr-practitioner)
 * about[0] = Reference(dr-human-assessment)
 * sent = "2026-03-10T09:15:00Z"
 * payload[0].contentAttachment.contentType = #text/plain

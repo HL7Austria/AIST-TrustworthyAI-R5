@@ -21,13 +21,18 @@ Description: "A fictional female patient used in the NEWS2-inspired PoC scenario
 * birthDate = "1959-04-12"
 
 Instance: practitioner-001
-InstanceOf: Practitioner
+InstanceOf: Trust_AIPractitioner
 Usage: #example
 Title: "Practitioner: Human Reviewer"
-Description: "The fictional clinician responsible for reviewing the AI-generated output."
+Description: "The fictional internal medicine specialist responsible for reviewing the AI-generated output, trained for RiskAssist AI."
 * name[0].family = "Reviewer"
 * name[0].given[0] = "Clinical"
 * name[0].prefix[0] = "Dr."
+* qualification[0].code.text = "Specialist in Internal Medicine"
+* qualification[aiSystemTraining].period.start = "2026-01-15"
+* qualification[aiSystemTraining].period.end = "2028-01-15"
+* qualification[aiSystemTraining].issuer = Reference(organization-examplemed)
+* qualification[aiSystemTraining].extension[trainedSystem].valueReference = Reference(device-riskassist-ai)
 
 Instance: organization-examplehospital
 InstanceOf: Trust_AIOrganization
@@ -156,17 +161,6 @@ Description: "Synthetic model card for the deterministic AI-output simulation co
 * extension[training].extension[Category][0].valueCodeableConcept = DataCategoryCodeSystem#ehr
 * extension[training].extension[dataQuality][0].valueCodeableConcept = TrustAIDataQualityCodeSystem#complete "Complete"
 * extension[privacy].extension[retention].valueDuration = 10 'a' "years"
-
-Instance: practitionerrole-reviewer-001
-InstanceOf: Trust_AIPractitionerRole
-Usage: #example
-Title: "PractitionerRole: Human Reviewer"
-Description: "Synthetic practitioner role representing a trained internal medicine reviewer."
-* practitioner = Reference(practitioner-001)
-* organization = Reference(organization-examplehospital)
-* code[0].text = "human-overseer"
-* specialty[0].text = "Internal Medicine"
-* extension[trainingStatus].valueBoolean = true
 
 
 // =======================================================
@@ -530,7 +524,7 @@ Description: "Synthetic human oversight assessment documenting the clinician's r
 * workflowStatus = #published
 * artifactReference = Reference(sc-02-validation-ai-observation-risk-001)
 * date = "2026-03-01T10:20:00Z"
-* content[0].author = Reference(practitionerrole-reviewer-001)
+* content[0].author = Reference(practitioner-001)
 * content[0].classifier = TrustAIHumanOversightCodeSystem#human-validation "Human Validation"
 * content[0].summary = "The simulated AI output was reviewed and accepted."
 
@@ -718,7 +712,7 @@ Description: "Synthetic human oversight assessment documenting the clinician's r
 * workflowStatus = #published
 * artifactReference = Reference(sc-03-override-ai-observation-risk-001)
 * date = "2026-03-01T10:20:00Z"
-* content[0].author = Reference(practitionerrole-reviewer-001)
+* content[0].author = Reference(practitioner-001)
 * content[0].classifier = TrustAIHumanOversightCodeSystem#human-override "Human Override"
 * content[0].summary = "The clinician overrode the simulated low-risk AI output due to additional synthetic clinical concerns."
 
@@ -905,7 +899,7 @@ Description: "Synthetic human oversight assessment documenting the clinician's r
 * workflowStatus = #published
 * artifactReference = Reference(sc-04-correction-exp-ai-observation-risk-001)
 * date = "2026-03-01T10:20:00Z"
-* content[0].author = Reference(practitionerrole-reviewer-001)
+* content[0].author = Reference(practitioner-001)
 * content[0].classifier = TrustAIHumanOversightCodeSystem#human-correction "Human Correction"
 * content[0].summary = "The simulated AI output was intentionally configured as inconsistent and corrected by the human reviewer."
 
@@ -933,7 +927,7 @@ Title: "Communication: Patient-Facing AI Explanation (4)"
 Description: "Synthetic patient-facing explanation about AI-supported processing and human review."
 * status = #completed
 * subject = Reference(patient-001)
-* sender = Reference(practitionerrole-reviewer-001)
+* sender = Reference(practitioner-001)
 * about[0] = Reference(sc-04-correction-exp-human-oversight-001)
 * sent = "2026-03-01T10:30:00Z"
 * payload[0].contentAttachment.contentType = #text/plain

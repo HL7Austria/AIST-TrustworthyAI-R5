@@ -5,7 +5,7 @@
 | **Actor** | Central Patient Summary application and the simulated [RiskAssist AI](Device-device-riskassist-ai.html) early warning component |
 | **Description** | In this simplified suspected-infection deterioration scenario, a synthetic adult patient's abnormal vital signs are provided to RiskAssist AI. The component generates a synthetic high-risk output and records it together with the input observations, execution trace, provenance and audit information, and any documented human oversight or patient-facing explanation. |
 | **Trigger** | The synthetic patient's vital-sign observations are submitted to RiskAssist AI for early warning assessment. |
-| **Preconditions** | A synthetic adult patient and encounter have been defined, the relevant vital-sign observations are available as structured clinical data, and the [RiskAssist AI](Device-device-riskassist-ai.html) system and [responsible human reviewer](PractitionerRole-practitionerrole-reviewer-001.html) are configured. |
+| **Preconditions** | A synthetic adult patient and encounter have been defined, the relevant vital-sign observations are available as structured clinical data, and the [RiskAssist AI](Device-device-riskassist-ai.html) system and [responsible human reviewer](Practitioner-practitioner-001.html) are configured. |
 | **Result** | RiskAssist AI has generated a synthetic high-risk output linked to the relevant observations and execution metadata, including provenance and audit information. |
 {: .grid}
 
@@ -35,7 +35,7 @@ The following resources represent Use Case 1 in this IG. The examples are taken 
 | AI Output Context | AI Output | [Trust_AIObservation](StructureDefinition-trust-ai-observation.html) | [sc-02-validation-ai-observation-risk-001](Observation-sc-02-validation-ai-observation-risk-001.html) |
 | AI Output Context | Execution Trace | [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html) | [sc-02-validation-audit-event-ai-execution-001](AuditEvent-sc-02-validation-audit-event-ai-execution-001.html) |
 | AI Output Context | Provenance | [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html) | [sc-02-validation-provenance-ai-output-001](Provenance-sc-02-validation-provenance-ai-output-001.html) |
-| Clinical Decision Context | Human Reviewer | [Trust_AIPractitionerRole](StructureDefinition-trust-ai-practitionerrole.html) | [practitionerrole-reviewer-001](PractitionerRole-practitionerrole-reviewer-001.html) |
+| Clinical Decision Context | Human Reviewer | [Trust_AIPractitioner](StructureDefinition-trust-ai-practitioner.html) | [practitioner-001](Practitioner-practitioner-001.html) |
 | Clinical Decision Context | Human Oversight | [Trust_AIHumanOversightAssessment](StructureDefinition-trust-ai-human-oversight.html) | [sc-02-validation-human-oversight-001](ArtifactAssessment-sc-02-validation-human-oversight-001.html) |
 | Clinical Decision Context | Patient Explanation | [Trust_AIPatientExplanation](StructureDefinition-trust-ai-patient-explanation.html) | [sc-04-correction-exp-patient-explanation-001](Communication-sc-04-correction-exp-patient-explanation-001.html) |
 {: .grid}

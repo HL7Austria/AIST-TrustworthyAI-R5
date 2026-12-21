@@ -12,7 +12,7 @@ Description: "A Communication profile documenting that an explanation regarding 
 * subject ^short = "The patient who received the explanation"
 
 * sender 1..1 MS
-* sender only Reference(PractitionerRole)
+* sender only Reference(Trust_AIPractitioner)
 * sender ^short = "The human-in-the-loop providing the explanation"
 
 // =======================================================

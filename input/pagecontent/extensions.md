@@ -32,6 +32,6 @@ The IG defines custom extensions where the FHIR core specification does not suff
 
 | Extension | Used in | Value | Requirement |
 |---|---|---|---|
-| [AI System-Specific Training Status](StructureDefinition-ai-system-training-status.html) | [Trust_AIPractitionerRole](StructureDefinition-trust-ai-practitionerrole.html) | boolean | [HL-02.2](requirements.html#hl-022) |
+| [AI Trained System](StructureDefinition-trust-ai-trained-system.html) | [Trust_AIPractitioner](StructureDefinition-trust-ai-practitioner.html) `qualification:aiSystemTraining` | Reference(Trust_AIDevice) | [HL-02.2](requirements.html#hl-022) |
 | [Patient AI Info Provided Flag](StructureDefinition-patient-ai-info-provided-flag.html) | [Trust_AIPatientExplanation](StructureDefinition-trust-ai-patient-explanation.html) | boolean | [LAW-01c](requirements.html#law-01c) |
 {: .grid}

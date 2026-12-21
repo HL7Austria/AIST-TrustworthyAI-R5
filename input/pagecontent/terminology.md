@@ -18,6 +18,7 @@ The Implementation Guide defines custom terminology where existing FHIR terminol
 | Code System | Codes | Value Set (Binding) | Used in |
 |---|---|---|---|
 | [Trust AI Human Oversight](CodeSystem-trust-ai-human-oversight-cs.html) | `human-validation`, `human-override`, `human-correction` | [Trust AI Human Oversight Action](ValueSet-trust-ai-human-oversight-action-vs.html) (extensible) | [Trust_AIHumanOversightAssessment](StructureDefinition-trust-ai-human-oversight.html) `content.classifier` |
+| [Trust AI Qualification Type](CodeSystem-trust-ai-qualification-type-cs.html) | `ai-system-training` | [Trust AI Qualification Type](ValueSet-trust-ai-qualification-type-vs.html) (example) | [Trust_AIPractitioner](StructureDefinition-trust-ai-practitioner.html) `qualification:aiSystemTraining.code` |
 {: .grid}
 
 ## GDPR

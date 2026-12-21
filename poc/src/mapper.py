@@ -43,8 +43,8 @@ PROFILE_Trust_AI_ORGANIZATION = (
 )
 PROFILE_Trust_AI_DEVICE = f"{CANONICAL}/StructureDefinition/trust-ai-device"
 PROFILE_Trust_AI_MODELCARD = f"{CANONICAL}/StructureDefinition/trust-ai-model-card"
-PROFILE_Trust_AI_PRACTITIONER_ROLE = (
-    f"{CANONICAL}/StructureDefinition/trust-ai-practitionerrole"
+PROFILE_Trust_AI_PRACTITIONER = (
+    f"{CANONICAL}/StructureDefinition/trust-ai-practitioner"
 )
 PROFILE_Trust_AI_OBSERVATION = (
     f"{CANONICAL}/StructureDefinition/trust-ai-observation"
@@ -81,9 +81,7 @@ EXT_DATA_PERMIT = f"{CANONICAL}/StructureDefinition/data-permit"
 EXT_CASE_SPECIFIC_INDICATION = (
     f"{CANONICAL}/StructureDefinition/case-specific-indication"
 )
-EXT_AI_TRAINING_STATUS = (
-    f"{CANONICAL}/StructureDefinition/ai-system-training-status"
-)
+EXT_AI_TRAINED_SYSTEM = f"{CANONICAL}/StructureDefinition/trust-ai-trained-system"
 EXT_LOG_INTEGRITY = f"{CANONICAL}/StructureDefinition/trust-ai-log-integrity"
 EXT_AI_CLINICAL_VALIDATION_STATUS = (
     f"{CANONICAL}/StructureDefinition/ai-clinical-validation-status"
@@ -110,6 +108,7 @@ CS_AI_CLINICAL_VALIDATION_STATUS = (
 )
 CS_AI_DATA_QUALITY = f"{CANONICAL}/CodeSystem/trust-ai-data-quality-cs"
 CS_HUMAN_OVERSIGHT = f"{CANONICAL}/CodeSystem/trust-ai-human-oversight-cs"
+CS_QUALIFICATION_TYPE = f"{CANONICAL}/CodeSystem/trust-ai-qualification-type-cs"
 CS_AI_CONTACT_PURPOSE = f"{CANONICAL}/CodeSystem/trust-ai-contact-purpose-cs"
 CS_USAGE_CATEGORY = f"{CANONICAL}/CodeSystem/usage-category-cs"
 CS_DATA_CATEGORY = f"{CANONICAL}/CodeSystem/data-category-cs"
@@ -790,12 +789,53 @@ def map_model_card(metadata: dict[str, Any]) -> dict[str, Any]:
 # -----------------------------------------------------------------------------
 
 
+def map_ai_system_training(training: dict[str, Any]) -> dict[str, Any]:
+    period: dict[str, str] = {"start": training["completedOn"]}
+    if training.get("validUntil"):
+        period["end"] = training["validUntil"]
+
+    qualification: dict[str, Any] = {
+        "extension": [
+            {
+                "url": EXT_AI_TRAINED_SYSTEM,
+                "valueReference": fhir_reference(
+                    "Device",
+                    training["trainedSystemId"],
+                ),
+            }
+        ],
+        "code": codeable_concept(
+            CS_QUALIFICATION_TYPE,
+            "ai-system-training",
+            "AI System-Specific Training",
+        ),
+        "period": period,
+    }
+
+    if training.get("issuerOrganizationId"):
+        qualification["issuer"] = fhir_reference(
+            "Organization",
+            training["issuerOrganizationId"],
+        )
+
+    return qualification
+
+
 def map_practitioner(metadata: dict[str, Any]) -> dict[str, Any]:
     practitioner = metadata["humanReviewer"]["practitioner"]
+
+    qualifications: list[dict[str, Any]] = [
+        {"code": {"text": practitioner["specialty"]}}
+    ]
+    qualifications.extend(
+        map_ai_system_training(training)
+        for training in practitioner.get("aiSystemTrainings", [])
+    )
 
     return {
         "resourceType": "Practitioner",
         "id": practitioner["id"],
+        "meta": create_meta(PROFILE_Trust_AI_PRACTITIONER),
         "name": [
             {
                 "family": practitioner["name"]["family"],
@@ -803,37 +843,8 @@ def map_practitioner(metadata: dict[str, Any]) -> dict[str, Any]:
                 "prefix": practitioner["name"].get("prefix", []),
             }
         ],
+        "qualification": qualifications,
     }
-
-
-def map_practitioner_role(metadata: dict[str, Any]) -> dict[str, Any]:
-    reviewer_role = metadata["humanReviewer"]["practitionerRole"]
-    practitioner = metadata["humanReviewer"]["practitioner"]
-
-    resource: dict[str, Any] = {
-        "resourceType": "PractitionerRole",
-        "id": reviewer_role["id"],
-        "meta": create_meta(PROFILE_Trust_AI_PRACTITIONER_ROLE),
-        "practitioner": fhir_reference("Practitioner", practitioner["id"]),
-        "organization": fhir_reference(
-            "Organization",
-            reviewer_role["organizationId"],
-        ),
-        "code": [{"text": reviewer_role["roleCode"]}],
-        "specialty": [{"text": reviewer_role["specialty"]}],
-    }
-
-    if "aiSpecificTrainingCompleted" in reviewer_role:
-        resource["extension"] = [
-            {
-                "url": EXT_AI_TRAINING_STATUS,
-                "valueBoolean": bool(
-                    reviewer_role["aiSpecificTrainingCompleted"]
-                ),
-            }
-        ]
-
-    return resource
 
 
 # -----------------------------------------------------------------------------
@@ -1216,7 +1227,7 @@ def map_human_oversight_assessment(
 
     content: dict[str, Any] = {
         "author": fhir_reference(
-            "PractitionerRole",
+            "Practitioner",
             oversight["reviewerId"],
         ),
         "classifier": [
@@ -1280,7 +1291,7 @@ def map_corrected_clinical_observation(
     corrected_by = corrected.get("correctedBy")
     if corrected_by:
         resource["performer"] = [
-            fhir_reference("PractitionerRole", corrected_by)
+            fhir_reference("Practitioner", corrected_by)
         ]
 
     return resource
@@ -1319,7 +1330,7 @@ def map_patient_explanation(metadata: dict[str, Any]) -> dict[str, Any]:
         "category": [cc_from_meta(fhir["category"])],
         "subject": fhir_reference("Patient", explanation["subjectId"]),
         "sender": fhir_reference(
-            "PractitionerRole",
+            "Practitioner",
             explanation["senderId"],
         ),
         "sent": explanation["sentAt"],
@@ -1350,7 +1361,6 @@ def map_scenario(metadata: dict[str, Any]) -> list[dict[str, Any]]:
         map_conformity_declaration(metadata),
         map_ai_device(metadata),
         map_practitioner(metadata),
-        map_practitioner_role(metadata),
     ]
 
     resources.extend(map_input_observations(metadata))

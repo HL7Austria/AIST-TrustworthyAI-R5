@@ -3,8 +3,8 @@ config:
   layout: fixed
 ---
 flowchart LR
-    Role("Trust_AIPractitionerRole") -- organization --> Org["Trust_AIOrganization"]
-    Device("Trust_AIDevice") -- owner --> Org
+    Role("Trust_AIPractitioner") -- "qualification[aiSystemTraining]<br>ext[trainedSystem]" --> Device("Trust_AIDevice")
+    Device -- owner --> Org["Trust_AIOrganization"]
     Device -- ext[modelCard] --> ModelCard("Trust_AIModelCard")
     Device -- ext[conformityDeclaration] --> Conformity["EU Declaration of Conformity<br>DocumentReference"]
     AIOutput("AI-generated / AI-influenced<br>FHIR Resource<br>e.g. Observation, DiagnosticReport") -. conforms to .-> TrustAIData("TrustAIData<br>meta.security[aiInvolvement]")

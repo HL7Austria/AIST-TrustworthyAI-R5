@@ -10,7 +10,7 @@
     "enabled": true,
     "mode": "human-correction",
     "reviewedAt": "2026-03-01T10:20:00Z",
-    "reviewerId": "practitionerrole-reviewer-001",
+    "reviewerId": "practitioner-001",
     "correction": {
       "correctedClinicalObservationId": "observation-corrected-risk-001",
       "riskCategory": "high-risk",

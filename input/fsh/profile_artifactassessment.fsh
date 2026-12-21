@@ -20,7 +20,7 @@ Description: "An ArtifactAssessment profile documenting professional review of a
 // HUMAN ACTOR & COMPETENCE (HL-01 (AI Act Art. 14 | Responsible Actor), HL-02(AI Act Art. 14 | Qualification of Actor))
 // =======================================================
 * content.author 1..1 MS
-* content.author only Reference(Trust_AIPractitionerRole)
+* content.author only Reference(Trust_AIPractitioner)
 * content.author ^short = "Reference to the qualified human overseer"
 * content.author ^requirements = "AI Act Art. 14 | Qualification of Actor"
 

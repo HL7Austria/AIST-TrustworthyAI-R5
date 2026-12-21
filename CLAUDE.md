@@ -9,7 +9,7 @@ A FHIR **R5** Implementation Guide (IG `fhir.ig.trust.aitransparency`, canonical
 The profiles (named `Trust_AI*`, with ids `trust-ai-*`) form three traceability layers:
 1. **Static system context**: `Trust_AIDevice`, `Trust_AIOrganization`, `Trust_AIModelCard` (a DocumentReference)
 2. **AI output context**: `Trust_AIObservation`, `Trust_AIProvenance`, `Trust_AIAuditEvent` (id `trust-ai-machine-execution-audit-event`). There is no longer a Consent profile.
-3. **Clinical decision context**: `Trust_AIHumanOversightAssessment` (an ArtifactAssessment), `Trust_AIPractitionerRole`, `Trust_AIPatientExplanation` (a Communication)
+3. **Clinical decision context**: `Trust_AIHumanOversightAssessment` (an ArtifactAssessment), `Trust_AIPractitioner`, `Trust_AIPatientExplanation` (a Communication)
 
 `tagging.fsh` defines `TrustAIData`, a generic profile on `Resource` used to tag any AI-generated output. Profiles live one per file in `input/fsh/profile_*.fsh`. Extensions are in `extensions.fsh`, CodeSystems and ValueSets are in `valuesets.fsh`, and the IG pages are in `input/pagecontent/*.md`. `doc/` holds the architecture diagrams (`architecture-*.pdf`/`.txt`) and `documentation_matrices.xlsx`, which maps legal requirements to the profiles.
 
