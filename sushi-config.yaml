@@ -62,6 +62,8 @@ pages:
     title: Extensions
   terminology.md:
     title: Terminology
+  design-rationale.md:
+    title: Design Rationale
   authors.md:
     title: Authors and Contributors
   dependencies.md:
@@ -105,6 +107,7 @@ menu:
     Profiles: profiles.html
     Extensions: extensions.html
     Terminology: terminology.html
+    Design Rationale: design-rationale.html
 
   About:
     Authors and Contributors: authors.html

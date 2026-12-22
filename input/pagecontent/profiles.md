@@ -1,5 +1,5 @@
 
-The Implementation Guide defines profiles covering the complete lifecycle of AI-supported clinical decision making. They are organized into three architectural layers, plus one resource-independent profile for marking AI-generated content. Each profile page lists the [regulatory requirements](requirements.html) it implements.
+The Implementation Guide defines profiles covering the complete lifecycle of AI-supported clinical decision making. They are organized into three architectural layers, plus one resource-independent profile for marking AI-generated content. Each profile page lists the [regulatory requirements](requirements.html) it implements. Why elements are mandatory or restricted is explained on the [Design Rationale](design-rationale.html) page.
 
 | Layer | Profile | Base Resource |
 |---|---|---|

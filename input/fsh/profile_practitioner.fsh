@@ -11,15 +11,16 @@ Description: "A Practitioner profile representing the human reviewer involved in
 // =======================================================
 * name 1..* MS
 * name ^short = "Name of the human overseer"
-* name ^requirements = "AI Act Art. 14 | Responsible Actor"
+* name ^requirements = "AI Act Art. 14(1) | Responsible Actor (HL-01) | 1..*: identifies the human overseer (accountability)"
 
 // =======================================================
 // 2. QUALIFICATIONS (HL-02 (AI Act Art. 14 | Qualification of Actor))
 // =======================================================
 * qualification 2..* MS
 * qualification ^short = "Clinical qualification and AI system-specific training of the human overseer"
-* qualification ^requirements = "AI Act Art. 14 | Qualification of Actor"
+* qualification ^requirements = "AI Act Art. 14(5) | Qualification of Actor (HL-02) | 2..*: at least the clinical specialty (HL-02.1) and one AI system-specific training (HL-02.2)"
 * qualification.code from TrustAIQualificationTypeVS (example)
+* qualification.code ^binding.description = "Example: the value set contains only the code for the AI system-specific training. Other qualifications, such as the clinical specialty, come from national or professional code systems."
 * qualification ^slicing.discriminator.type = #value
 * qualification ^slicing.discriminator.path = "code"
 * qualification ^slicing.rules = #open
@@ -31,7 +32,7 @@ Description: "A Practitioner profile representing the human reviewer involved in
 
 // HL-02.2: AI system-specific training, one entry per AI system
 * qualification[aiSystemTraining] ^short = "Completed training specific to an AI system"
-* qualification[aiSystemTraining] ^requirements = "AI Act Art. 14 | Qualification of Actor"
+* qualification[aiSystemTraining] ^requirements = "AI Act Art. 14(5) | System-Specific Training (HL-02.2) | 1..*: one entry per AI system the practitioner oversees, to ensure competence and reduce automation bias"
 * qualification[aiSystemTraining].code = TrustAIQualificationTypeCodeSystem#ai-system-training
 * qualification[aiSystemTraining].period MS
 * qualification[aiSystemTraining].period ^short = "When the training was completed (start) and until when it is valid (end)"
@@ -41,6 +42,7 @@ Description: "A Practitioner profile representing the human reviewer involved in
 * qualification[aiSystemTraining].issuer ^short = "Organization that provided the training"
 * qualification[aiSystemTraining].extension contains AITrainedSystem named trainedSystem 1..1 MS
 * qualification[aiSystemTraining].extension[trainedSystem] ^short = "The AI system the training is for"
+* qualification[aiSystemTraining].extension[trainedSystem] ^requirements = "AI Act Art. 14(5) | System-Specific Training (HL-02.2) | 1..1: names the AI system the training is for, so it can be checked against the system whose output was reviewed"
 
 
 Invariant: trust-ai-practitioner-1

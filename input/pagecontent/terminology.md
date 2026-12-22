@@ -1,6 +1,6 @@
 # Terminology
 
-The Implementation Guide defines custom terminology where existing FHIR terminologies do not sufficiently represent AI transparency concepts. It contains 16 CodeSystems and 12 ValueSets.
+The Implementation Guide defines custom terminology where existing FHIR terminologies do not sufficiently represent AI transparency concepts. It contains 16 CodeSystems and 12 ValueSets. Why each value set is bound `required`, `extensible` or `example` is explained on the [Design Rationale](design-rationale.html#binding-strengths) page.
 
 ## AI Transparency and Documentation
 

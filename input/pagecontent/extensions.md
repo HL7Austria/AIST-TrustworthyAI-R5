@@ -1,6 +1,6 @@
 # Extensions
 
-The IG defines custom extensions where the FHIR core specification does not sufficiently represent AI transparency, legal context, or regulatory metadata. The *Requirement* column links to the logical attribute on the [Requirements Traceability](requirements.html) page that the extension implements.
+The IG defines custom extensions where the FHIR core specification does not sufficiently represent AI transparency, legal context, or regulatory metadata. The *Requirement* column links to the logical attribute on the [Requirements Traceability](requirements.html) page that the extension implements. Which FHIR R5 element is missing for each extension, and what an extension does not establish, is listed on the [Design Rationale](design-rationale.html#extensions-why-not-a-core-element) page.
 
 ## Static System Context
 
