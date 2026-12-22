@@ -291,10 +291,29 @@ Context: Organization
 Extension: ConformityDeclarationReference
 Id: trust-ai-conformity-reference
 Title: "Conformity Declaration Reference"
-Description: "The EU declaration of conformity shall identify the high-risk AI system."
+Description: """
+Reference from the AI system (Device) to its EU declaration of conformity (AI Act Art. 47), held as a DocumentReference.
+
+The provider draws up one written, machine-readable, physical or electronically signed declaration for each high-risk AI system. It identifies the system and states that the system meets the requirements of Chapter III, Section 2 of the AI Act. Where other Union harmonisation legislation (e.g. the MDR) also requires a declaration, a single combined declaration covers all of it (Art. 47(3)). The provider keeps the declaration for **10 years** after the system has been placed on the market or put into service, keeps it up to date and gives it to the national competent authorities on request (Art. 47(1), (4); Art. 18(1)(e)).
+
+AI Act Annex V lists the content of the declaration:
+
+1. AI system name and type, and any additional unambiguous reference that allows the system to be identified and traced
+2. Name and address of the provider or, where applicable, its authorised representative
+3. A statement that the declaration is issued under the sole responsibility of the provider
+4. A statement that the AI system conforms to the AI Act and, if applicable, to any other relevant Union law that requires a declaration of conformity
+5. Where the system processes personal data, a statement that it complies with Regulations (EU) 2016/679 and (EU) 2018/1725 and Directive (EU) 2016/680
+6. References to the harmonised standards or common specifications used, in relation to which conformity is declared
+7. Where applicable, the name and identification number of the notified body, a description of the conformity assessment procedure performed and the identification of the certificate issued
+8. Place and date of issue, name and function of the signatory, on whose behalf they signed, and the signature
+
+**The content of the declaration is not part of this IG.** The IG only references the document. It does not model, validate or duplicate the content listed above. Some of the content also appears as structured data on [Trust_AIDevice](StructureDefinition-trust-ai-device.html) (see the table on the [extension page](StructureDefinition-trust-ai-conformity-reference.html)), but the signed declaration remains the authoritative source.
+"""
 Context: Device
 * value[x] only Reference(DocumentReference)
 * value[x] 1..1
+* value[x] ^short = "The EU declaration of conformity (document only, content out of scope)"
+* value[x] ^comment = "The referenced DocumentReference carries the declaration as a document (attachment or URL). Its content (AI Act Annex V) is not modelled in this IG. The provider keeps the declaration for 10 years after the system has been placed on the market or put into service (AI Act Art. 47(1))."
 
 
 // LAW-01c (GDPR Art. 13): Documentation of whether patientfacing transparency information was provided.

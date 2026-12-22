@@ -108,3 +108,4 @@ Description: "A Device profile representing an AI system or software component, 
 * extension contains ConformityDeclarationReference named conformityDeclaration 1..1 MS
 * extension[conformityDeclaration] ^short = "Reference to the EU Conformity Declaration"
 * extension[conformityDeclaration] ^requirements = "AI Act Art. 47 | EU Conformity Declaration"
+* extension[conformityDeclaration] ^comment = "Only the reference to the declaration is in scope. Its content (AI Act Annex V) is not modelled; see the Conformity Declaration Reference extension for the required content and the 10-year retention."
