@@ -105,7 +105,6 @@ In these cases the profile cardinality differs from the logical data model. They
 | [SYS-10.1](requirements.html#sys-101) Execution Period | 1..1 | `AuditEvent.occurred[x]` 0..1 (start and end are required only if the period is present) |
 | [SYS-12](requirements.html#sys-12) QMS Certification | 1..1 | `Device.conformsTo` 0..* |
 | [USE-04](requirements.html#use-04) Case-Specific Indication | 1..* | `Provenance.extension:caseIndication` 1..1 |
-| [QUAL-03](requirements.html#qual-03) Data Quality Label | 1..1 | sub-extension `dataQuality` 0..* |
 | [HL-02.2](requirements.html#hl-022) System-Specific Training | 1..1 | slice `qualification:aiSystemTraining` 1..*, one entry per AI system |
 | [HL-03.2](requirements.html#hl-032) Intervention Rationale | 0..1, 1..1 for an override | `content.summary` 0..1; the condition is not enforced |
 | [LAW-07.2](requirements.html#law-072) Explanation Provided Ref. | 0..1 | `Communication.payload` 1..* |

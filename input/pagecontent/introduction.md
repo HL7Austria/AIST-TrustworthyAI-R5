@@ -26,16 +26,16 @@ The profiles in this IG are derived from a structured [requirement analysis](req
 | Legal | `LAW` | GDPR legal basis, automated decision flag, primary/secondary use, third-country transfer, right to explanation, log integrity, marking of AI-generated output |
 {: .grid}
 
-The requirements are refined into three logical data models, one per architectural layer, with 59 logical attributes and their multiplicities:
+The requirements are refined into three logical data models, one per architectural layer, with 61 logical attributes and their multiplicities:
 
 | Layer | Logical attributes | Implemented by |
 |---|---|---|
-| Static System Context | 37 | [Trust_AIDevice](StructureDefinition-trust-ai-device.html), [Trust_AIOrganization](StructureDefinition-trust-ai-organization.html), [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html) |
-| AI Output Context | 13 | [TrustAIData](StructureDefinition-trust-ai-data.html), [Trust_AIObservation](StructureDefinition-trust-ai-observation.html), [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html), [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html), [Trust_AIConsent](StructureDefinition-trust-ai-consent.html) |
+| Static System Context | 38 | [Trust_AIDevice](StructureDefinition-trust-ai-device.html), [Trust_AIOrganization](StructureDefinition-trust-ai-organization.html), [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html) |
+| AI Output Context | 14 | [TrustAIData](StructureDefinition-trust-ai-data.html), [Trust_AIObservation](StructureDefinition-trust-ai-observation.html), [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html), [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html), [Trust_AIConsent](StructureDefinition-trust-ai-consent.html) |
 | Clinical Decision Context | 9 | [Trust_AIHumanOversightAssessment](StructureDefinition-trust-ai-human-oversight.html), [Trust_AIPractitioner](StructureDefinition-trust-ai-practitioner.html), [Trust_AIPatientExplanation](StructureDefinition-trust-ai-patient-explanation.html) |
 {: .grid}
 
-50 of the 59 attributes are fully covered by a dedicated profile element and 9 are partially covered.
+53 of the 61 attributes are fully covered by a dedicated profile element and 8 are partially covered.
 
 The complete requirements matrix, the logical data models, the element-level mapping, and the open points are on the **[Requirements Traceability](requirements.html)** page. Each profile page also lists the requirements it implements.
 

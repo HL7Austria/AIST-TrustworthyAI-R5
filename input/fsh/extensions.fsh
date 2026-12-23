@@ -116,7 +116,7 @@ Context: DocumentReference
 // - provenance: narrative description of data origin or provenance
 // - Category: EHDS-related category of the source data
 // - SecondaryUsePurpose: documented secondary-use purpose
-// - Permit: identifier of a relevant permit, where applicable (QUAL-02b)
+// - Permit: identifier of a relevant permit, where applicable (QUAL-02c)
 // - dataQuality: documented quality characteristic or assessment
 Extension: AITrainingData
 Id: ai-training-data
@@ -130,11 +130,13 @@ Context: DocumentReference
     SecondaryUsePurpose 0..* MS and
     Permit 0..* MS and
     dataQuality 0..* MS
-* extension[SecondaryUsePurpose] ^requirements = "EHDS | Secondary Use Purpose (QUAL-02b) | 0..*: only where the training data were used under secondary use"
+* extension[SecondaryUsePurpose] ^requirements = "EHDS Art. 53(1) | Training Data Secondary Use Purpose (QUAL-02d) | 0..*: only where the training data were used under secondary use"
 * extension[provenance] ^requirements = "AI Act Art. 10 | Data Provenance Description (QUAL-02a) | 1..1: data provenance, needed to assess training bias"
-* extension[Category] ^requirements = "EHDS | EHDS Data Category (QUAL-02b) | 0..*: EHDS secondary use compliance"
-* extension[Permit] ^requirements = "EHDS | Training Data Permit Ref. (QUAL-02c) | 0..*: legal authorization tracking, where a permit applies"
-* extension[dataQuality] ^requirements = "EHDS Art. 78 | Data Quality Label (QUAL-03) | 0..*: the matrix states 1..1"
+* extension[Category] ^requirements = "EHDS Art. 51 | EHDS Data Category (QUAL-02b) | 0..*: EHDS secondary use compliance"
+* extension[Permit] ^requirements = "EHDS Art. 68 | Training Data Permit Ref. (QUAL-02c) | 0..*: legal authorization tracking, where a permit applies"
+* extension[dataQuality] ^requirements = "EHDS Art. 78 | Data Quality Label (QUAL-03) | 0..*: mandatory only for publicly funded datasets (Art. 78(2)), otherwise voluntary (Art. 78(1))"
+* extension[dataQuality] ^short = "Data quality label (mandatory if the dataset is publicly funded)"
+* extension[dataQuality] ^comment = "EHDS Art. 78(2): a data quality and utility label is mandatory for datasets with electronic health data collected and processed with the support of Union or national public funding. For other datasets it is voluntary. The condition is not enforced, because the IG does not record how a dataset was funded."
 
 * extension[provenance].value[x] only string
 * extension[provenance].value[x] 1..1

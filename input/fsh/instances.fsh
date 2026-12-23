@@ -949,8 +949,8 @@ Description: "Example showing EHDS secondary use purpose and data permit."
 * occurredPeriod.start = "2026-03-01T10:15:00Z"
 * occurredPeriod.end = "2026-03-01T10:15:03Z"
 * recorded = "2026-03-01T10:15:04Z"
-* authorization[gdprArt6Basis].concept.coding = GDPRArt6CodeSystem#gdpr-art-6-1-d
-* authorization[gdprArt9Condition].concept.coding = GDPRArt9CodeSystem#gdpr-art-9-2-h
+* authorization[gdprArt6Basis].concept.coding = GDPRArt6CodeSystem#gdpr-art-6-1-e
+* authorization[gdprArt9Condition].concept.coding = GDPRArt9CodeSystem#gdpr-art-9-2-j
 * patient = Reference(patient-001)
 * encounter = Reference(encounter-001)
 * activity.text = "secondary-use-ai-validation"

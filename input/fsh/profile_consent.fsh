@@ -21,7 +21,7 @@ In primary use, consent is not the legal basis for processing health data (GDPR 
 * subject 1..1 MS
 * subject only Reference(Patient)
 * subject ^short = "The patient who declared the preference"
-* subject ^requirements = "EHDS Art 71 | Patient Opt-Out Flag (LAW-05) | 1..1, only Patient: the opt-out is a right of the individual patient"
+* subject ^requirements = "EHDS Art. 71 | Patient Opt-Out Flag (LAW-05) | 1..1, only Patient: the opt-out is a right of the individual patient"
 
 * date 1..1 MS
 * date ^short = "When the patient declared the preference"
@@ -34,24 +34,24 @@ In primary use, consent is not the legal basis for processing health data (GDPR 
 * regulatoryBasis from TrustAIConsentRegulatoryBasisVS (extensible)
 * regulatoryBasis ^binding.description = "Extensible: the codes are defined by this IG for primary and secondary use under the EHDS; other legal provisions, for example of national law, can be stated where no code fits."
 * regulatoryBasis ^short = "Regulatory scope of the preference: EHDS primary or secondary use"
-* regulatoryBasis ^requirements = "EHDS Art 71 | Patient Opt-Out Flag (LAW-05) | 1..*: states whether the preference concerns primary or secondary use, which sets the scope of the default in decision; it does not state whether the patient has opted out"
+* regulatoryBasis ^requirements = "EHDS Art. 71 | Patient Opt-Out Flag (LAW-05) | 1..*: states whether the preference concerns primary or secondary use, which sets the scope of the default in decision; it does not state whether the patient has opted out"
 
 * decision 1..1 MS
 * decision ^short = "Default for the scope: deny (opted out) | permit (not opted out)"
-* decision ^requirements = "EHDS Art 71 | Patient Opt-Out Flag (LAW-05) | 1..1: the opt-out itself, as the default for the scope; provisions state exceptions"
+* decision ^requirements = "EHDS Art. 71 | Patient Opt-Out Flag (LAW-05) | 1..1: the opt-out itself, as the default for the scope; provisions state exceptions"
 
 // =======================================================
 // SITUATIONAL EXCEPTIONS
 // =======================================================
 * provision MS
 * provision ^short = "Exception to the default, for a purpose, a period or specific data"
-* provision ^requirements = "EHDS Art 71 | Patient Opt-Out Flag (LAW-05) | 0..* (as in base FHIR), Must Support: situational exceptions, for example 'everything allowed except training AI with my data'"
+* provision ^requirements = "EHDS Art. 71 | Patient Opt-Out Flag (LAW-05) | 0..* (as in base FHIR), Must Support: situational exceptions, for example 'everything allowed except training AI with my data'"
 
 * provision.purpose MS
 * provision.purpose from TrustAIConsentPurposeVS (extensible)
 * provision.purpose ^binding.description = "Extensible: primary or secondary use and the purposes of secondary use as defined by this IG; the base binding (PurposeOfUse) has no code for the training of AI systems."
 * provision.purpose ^short = "Purpose the exception applies to"
-* provision.purpose ^requirements = "EHDS Art 71 | Patient Opt-Out Flag (LAW-05) | 0..* (as in base FHIR), Must Support: the purpose the patient allows or forbids, for example algorithm-training-testing"
+* provision.purpose ^requirements = "EHDS Art. 71 | Patient Opt-Out Flag (LAW-05) | 0..* (as in base FHIR), Must Support: the purpose the patient allows or forbids, for example algorithm-training-testing"
 
 * provision.period MS
 * provision.period ^short = "Period the exception applies to"

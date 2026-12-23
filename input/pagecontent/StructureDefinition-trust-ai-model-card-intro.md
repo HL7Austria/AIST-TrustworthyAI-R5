@@ -12,7 +12,7 @@ This profile is part of the **Static System Context** layer. It implements the f
 | [USE-03](requirements.html#req-use-03) | GDPR Art. 13(1) / AI Act Art. 13 (3) | Scope and Clinical Consequences | Static |
 | [QUAL-01](requirements.html#req-qual-01) | AI Act Art. 13(3) | Performance Metrics | Static |
 | [QUAL-02a](requirements.html#req-qual-02a) | AI Act Art. 10 | Training Data Info | Static |
-| [QUAL-02b](requirements.html#req-qual-02b) | EHDS Art. 512 | Secondary Use Category & Permit | Static |
+| [QUAL-02b](requirements.html#req-qual-02b) | EHDS Art. 51 / Art. 53(1) / Art. 68 | Secondary Use Category & Permit | Static |
 | [QUAL-03](requirements.html#req-qual-03) | EHDS Art. 78 | Data Quality Label | Static |
 | [QUAL-04](requirements.html#req-qual-04) | AI Act Art. 13(3)(b)(v) | Target Group Performance | Static |
 | [RISK-01](requirements.html#req-risk-01) | AI Act Art. 9(2) / Art. 13(3)(b) | Health & Fundamental Rights Risks | Static |
@@ -37,7 +37,8 @@ This profile is part of the **Static System Context** layer. It implements the f
 | [QUAL-02a](requirements.html#qual-02a) | Data Provenance Description | 1..1 | [`DocumentReference.extension:training`](StructureDefinition-trust-ai-model-card-definitions.html#DocumentReference.extension:training) | ✅ Covered | Sub-extension `provenance`. |
 | [QUAL-02b](requirements.html#qual-02b) | EHDS Data Category | 0..* | [`DocumentReference.extension:training`](StructureDefinition-trust-ai-model-card-definitions.html#DocumentReference.extension:training) | ✅ Covered | Sub-extension `Category` (DataCategoryVS). |
 | [QUAL-02c](requirements.html#qual-02c) | Training Data Permit Ref. | 0..* | [`DocumentReference.extension:training`](StructureDefinition-trust-ai-model-card-definitions.html#DocumentReference.extension:training) | ✅ Covered | Sub-extension `Permit` (Identifier). |
-| [QUAL-03](requirements.html#qual-03) | Data Quality Label | 1..1 | [`DocumentReference.extension:training`](StructureDefinition-trust-ai-model-card-definitions.html#DocumentReference.extension:training) | ⚠️ Partial | Sub-extension `dataQuality` is 0..*, while the matrix requires 1..1. |
+| [QUAL-02d](requirements.html#qual-02d) | Training Data Secondary Use Purpose | 0..* | [`DocumentReference.extension:training`](StructureDefinition-trust-ai-model-card-definitions.html#DocumentReference.extension:training) | ✅ Covered | Sub-extension `SecondaryUsePurpose` (SecondaryUsePurposeVS). |
+| [QUAL-03](requirements.html#qual-03) | Data Quality Label | 0..* | [`DocumentReference.extension:training`](StructureDefinition-trust-ai-model-card-definitions.html#DocumentReference.extension:training) | ✅ Covered | Sub-extension `dataQuality`. **Mandatory for publicly funded datasets**, see the note below. |
 | [QUAL-04](requirements.html#qual-04) | Target Group Performance | 0..* | [`DocumentReference.extension:performance`](StructureDefinition-trust-ai-model-card-definitions.html#DocumentReference.extension:performance) | ✅ Covered | Sub-extension `biasDisclosure`. |
 | [RISK-02.1](requirements.html#risk-021) | Health/Safety Risks | 0..* | [`DocumentReference.description`](StructureDefinition-trust-ai-model-card-definitions.html#DocumentReference.description) | ⚠️ Partial | Narrative summary only. |
 | [RISK-02.2](requirements.html#risk-022) | Fundamental Rights Risks | 0..* | [`DocumentReference.description`](StructureDefinition-trust-ai-model-card-definitions.html#DocumentReference.description) | ⚠️ Partial | Narrative summary only. |
@@ -45,3 +46,7 @@ This profile is part of the **Static System Context** layer. It implements the f
 | [HL-04](requirements.html#hl-04) | Oversight Instructions | 1..1 | [`DocumentReference.content.attachment`](StructureDefinition-trust-ai-model-card-definitions.html#DocumentReference.content.attachment) | ✅ Covered |  |
 | [LAW-06](requirements.html#law-06) | Data Retention Period | 1..1 | [`DocumentReference.extension:privacy`](StructureDefinition-trust-ai-model-card-definitions.html#DocumentReference.extension:privacy) | ✅ Covered | Sub-extension `retention` (Duration). |
 {: .grid}
+
+### Data quality label for publicly funded training data
+
+> **Note:** The data quality label (`dataQuality` in the [AI Training Data Metadata](StructureDefinition-ai-training-data.html) extension) is optional (0..*) in this profile. It is **mandatory** if the training dataset contains electronic health data that were collected and processed with the support of Union or national **public funding** (EHDS Art. 78(2)). For other datasets made available through health data access bodies, the label is voluntary (Art. 78(1)). The profile does not check this condition, because it does not record how a dataset was funded.

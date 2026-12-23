@@ -75,7 +75,7 @@ Description: "A Provenance profile linking an AI-generated output to the contrib
 * authorization[consent] only CodeableReference(Trust_AIConsent)
 * authorization[consent].reference ^requirements = "Traceability chain | 1..1, only Trust_AIConsent: points to the documented preference"
 * authorization[consent] ^short = "Patient's health data use preference that applied, where documented"
-* authorization[consent] ^requirements = "EHDS Art 71 | Patient Opt-Out Flag (LAW-05) | 0..*: names the patient's health data use preference that applied to this processing; optional, because a preference is not always declared and is not required in primary use"
+* authorization[consent] ^requirements = "EHDS Art. 71 | Patient Opt-Out Flag (LAW-05) | 0..*: names the patient's health data use preference that applied to this processing; optional, because a preference is not always declared and is not required in primary use"
 
 // =======================================================
 // 3. AGENT (The Machine)
@@ -100,9 +100,9 @@ Description: "A Provenance profile linking an AI-generated output to the contrib
 
 // =======================================================
 // EHDS EXTENSIONS 
-// LAW-03.1 (EHDS Art. 51 | Data Provenance)
-// LAW-03.2 (EHDS Art. 51 | Data Provenance)
-// QUAL-02b (EHDS Art. 51 | Secondary Use Permit)
+// LAW-03.1 (EHDS Art. 2(2)(d), (e) | Provenance Category)
+// LAW-03.2 (EHDS Art. 68 | Data Permit Reference)
+// LAW-03.3 (EHDS Art. 53(1) | Secondary Use Purpose)
 // =======================================================
 * extension contains
     UsageCategory named usageCategory 1..1 MS and
@@ -110,11 +110,11 @@ Description: "A Provenance profile linking an AI-generated output to the contrib
     DataPermit named dataPermit 0..1 MS
 
 * extension[usageCategory] ^short = "Primary or secondary use category"
-* extension[usageCategory] ^requirements = "EHDS Art. 51 / 52 | Data Provenance (LAW-03.1) | 1..1: tracks the origin of the data and separates primary from secondary use"
+* extension[usageCategory] ^requirements = "EHDS Art. 2(2)(d), (e) | Data Provenance (LAW-03.1) | 1..1: tracks the origin of the data and separates primary from secondary use"
 * extension[secondaryUsePurpose] ^short = "Purpose of secondary use, where applicable"
-* extension[secondaryUsePurpose] ^requirements = "EHDS Art. 51 / 52 | Secondary Use Purpose (LAW-03.2) | 0..*: only for secondary use"
+* extension[secondaryUsePurpose] ^requirements = "EHDS Art. 53(1) | Secondary Use Purpose (LAW-03.3) | 0..*: only for secondary use"
 * extension[dataPermit] ^short = "EHDS data permit, where applicable"
-* extension[dataPermit] ^requirements = "EHDS Art. 51 / 52 | Data Permit Reference (LAW-03.2) | 0..1: only where a data permit applies; legal authorization tracking for secondary use"
+* extension[dataPermit] ^requirements = "EHDS Art. 68 | Data Permit Reference (LAW-03.2) | 0..1: only where a data permit applies; legal authorization tracking for secondary use"
 
 // =======================================================
 // 6. EXTENSIONS
