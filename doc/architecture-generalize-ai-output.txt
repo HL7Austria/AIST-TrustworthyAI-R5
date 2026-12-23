@@ -37,7 +37,7 @@ flowchart LR
      Oversight:::actor
      Comm:::actor
      Patient:::data
-     Consent:::data
+     Consent:::actor
     classDef actor fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#000
     classDef device fill:#e8f5e9,stroke:#388e3c,stroke-width:2px,color:#000
     classDef data fill:#fff9c4,stroke:#fbc02d,stroke-width:2px,color:#000
