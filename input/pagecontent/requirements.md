@@ -18,10 +18,10 @@ Status legend:
 
 | Layer | Attributes | ✅ Covered | ⚠️ Partial | ❌ Not modelled |
 |---|---|---|---|---|
-| Static System Context | 38 | 33 | 5 | 0 |
+| Static System Context | 38 | 32 | 6 | 0 |
 | AI Output Context | 14 | 13 | 1 | 0 |
 | Clinical Decision Context (Human-in-the-Loop) | 9 | 7 | 2 | 0 |
-| **Total** | **61** | **53** | **8** | **0** |
+| **Total** | **61** | **52** | **9** | **0** |
 {: .grid}
 
 ### Requirements Matrix
@@ -31,7 +31,7 @@ High-level documentation requirements derived from the legal sources.
 | ID | Category | Requirement (Law / Source) | Metadata Field | Description | Static / Dynamic | Implemented in | Status |
 |---|---|---|---|---|---|---|---|
 | <a name="req-sys-01"></a>**SYS-01** | System | AI Act Annex IV 1 | System Name & Version | The exact commercial name and version number of the AI model. | Static | [Trust_AIDevice](StructureDefinition-trust-ai-device.html)<br/>_Details:_ [SYS-01.1](#sys-011), [SYS-01.2](#sys-012) | ✅ Covered |
-| <a name="req-sys-02"></a>**SYS-02** | System | GDPR Art. 13 / AI Act Annex IV 1 | Manufacturer / Provider | Name and contact details of the legal entity responsible for the AI. | Static | [Trust_AIDevice](StructureDefinition-trust-ai-device.html)<br/>[Trust_AIOrganization](StructureDefinition-trust-ai-organization.html)<br/>_Details:_ [SYS-02.1](#sys-021), [SYS-02.2](#sys-022) | ✅ Covered |
+| <a name="req-sys-02"></a>**SYS-02** | System | GDPR Art. 13 / AI Act Annex IV 1 | Manufacturer / Provider | Name and contact details of the legal entity responsible for the AI. | Static | [Trust_AIDevice](StructureDefinition-trust-ai-device.html)<br/>[Trust_AIOrganization](StructureDefinition-trust-ai-organization.html)<br/>_Details:_ [SYS-02.1](#sys-021), [SYS-02.2](#sys-022) | ⚠️ Partial |
 | <a name="req-sys-03a"></a>**SYS-03a** | System | AI Act Art. 47 | EU Declaration of Conformity | URI/Link to the combined machine-readable EU Declaration of Conformity | Static | [Trust_AIDevice](StructureDefinition-trust-ai-device.html)<br/>_Details:_ [SYS-03a](#sys-03a) | ✅ Covered |
 | <a name="req-sys-03b"></a>**SYS-03b** | System | AI Act Art. 48 | Digital CE Marking & Notified Body ID | Boolean flag for the presence of the digital CE mark and the 4-digit ID of the Notified Body. | Static | [Trust_AIDevice](StructureDefinition-trust-ai-device.html)<br/>_Details:_ [SYS-03b.1](#sys-03b1), [SYS-03b.2](#sys-03b2) | ✅ Covered |
 | <a name="req-sys-03c"></a>**SYS-03c** | System | AI Act Art. 15 | Cybersecurity Status | Reference/URI to the specific cybersecurity testing report, applied standards, or security architecture document. | Static | [Trust_AIDevice](StructureDefinition-trust-ai-device.html)<br/>_Details:_ [SYS-03c](#sys-03c) | ⚠️ Partial |
@@ -83,8 +83,8 @@ Profiles in this layer: [Trust_AIDevice](StructureDefinition-trust-ai-device.htm
 |---|---|---|---|---|---|---|
 | <a name="sys-011"></a>**SYS-01.1** | System Name | 1..1 | The exact commercial name of the AI model. | Traceability, clear identification. | [Trust_AIDevice](StructureDefinition-trust-ai-device.html): [`Device.name`](StructureDefinition-trust-ai-device-definitions.html#Device.name) | ✅ Covered |
 | <a name="sys-012"></a>**SYS-01.2** | System Version | 1..1 | The specific version number of the AI model. | AI Act compliance, version control, lifecycle tracking. | [Trust_AIDevice](StructureDefinition-trust-ai-device.html): [`Device.version`](StructureDefinition-trust-ai-device-definitions.html#Device.version) | ✅ Covered |
-| <a name="sys-021"></a>**SYS-02.1** | Manufacturer Name | 1..1 | Name of the legal entity responsible for the AI. | Accountability, provider identification. | [Trust_AIDevice](StructureDefinition-trust-ai-device.html): [`Device.manufacturer`](StructureDefinition-trust-ai-device-definitions.html#Device.manufacturer), [`Device.owner`](StructureDefinition-trust-ai-device-definitions.html#Device.owner)<br/>_`owner` references the responsible Trust_AIOrganization._ | ✅ Covered |
-| <a name="sys-022"></a>**SYS-02.2** | Manufacturer Contact Details | 1..* | Official contact channels (email, phone) for the manufacturer. | GDPR transparency, incident reporting routing. | [Trust_AIOrganization](StructureDefinition-trust-ai-organization.html): [`Organization.contact:officialContact`](StructureDefinition-trust-ai-organization-definitions.html#Organization.contact:officialContact)<br/>_Reached from the Device via `Device.owner`._ | ✅ Covered |
+| <a name="sys-021"></a>**SYS-02.1** | Manufacturer Name | 1..1 | Name of the legal entity responsible for the AI. | Accountability, provider identification. | [Trust_AIDevice](StructureDefinition-trust-ai-device.html): [`Device.manufacturer`](StructureDefinition-trust-ai-device-definitions.html#Device.manufacturer) | ✅ Covered |
+| <a name="sys-022"></a>**SYS-02.2** | Manufacturer Contact Details | 1..* | Official contact channels (email, phone) for the manufacturer. | GDPR transparency, incident reporting routing. | [Trust_AIOrganization](StructureDefinition-trust-ai-organization.html): [`Organization.contact:officialContact`](StructureDefinition-trust-ai-organization-definitions.html#Organization.contact:officialContact)<br/>[Trust_AIDevice](StructureDefinition-trust-ai-device.html): [`Device.contact`](StructureDefinition-trust-ai-device-definitions.html#Device.contact)<br/>_The contact details can be stated in `Device.contact` of the AI system, and the manufacturer can be linked as `author` of the model card. Neither is required by the profiles._ | ⚠️ Partial |
 | <a name="sys-03a"></a>**SYS-03a** | EU Declaration of Conformity | 1..1 | URI/Link to the combined machine-readable EU Declaration of Conformity. | Regulatory compliance verification. | [Trust_AIDevice](StructureDefinition-trust-ai-device.html): [`Device.extension:conformityDeclaration`](StructureDefinition-trust-ai-device-definitions.html#Device.extension:conformityDeclaration)<br/>_Extension `trust-ai-conformity-reference` → DocumentReference of the declaration. The content of the declaration (Annex V) is out of scope._ | ✅ Covered |
 | <a name="sys-03b1"></a>**SYS-03b.1** | CE Marking Flag | 1..1 | Flag indicating the presence of a valid CE mark. | Legal market access verification. | [Trust_AIDevice](StructureDefinition-trust-ai-device.html): [`Device.property:ceMark`](StructureDefinition-trust-ai-device-definitions.html#Device.property:ceMark) | ✅ Covered |
 | <a name="sys-03b2"></a>**SYS-03b.2** | Notified Body ID | 0..1 | The 4-digit ID of the Notified Body (if applicable). | Certification tracking, Notified Body traceability. | [Trust_AIDevice](StructureDefinition-trust-ai-device.html): [`Device.property:notifiedBody`](StructureDefinition-trust-ai-device-definitions.html#Device.property:notifiedBody) | ✅ Covered |
@@ -164,6 +164,7 @@ Profiles in this layer: [Trust_AIHumanOversightAssessment](StructureDefinition-t
 
 The following attributes of the logical models are only partially covered or not yet represented by the current profiles:
 
+- **SYS-02.2** (Manufacturer Contact Details): ⚠️ Partial. Can be stated in `Device.contact`, but the profile does not require it.
 - **SYS-03c** (Cybersecurity Status): ⚠️ Partial. No dedicated element; applied security standards can be listed in `conformsTo`, but a reference to the cybersecurity test report is not modelled.
 - **USE-02.1** (Medical Contraindications): ⚠️ Partial. Narrative only; no coded, repeatable contraindication element.
 - **USE-02.2** (Technical Limitations): ⚠️ Partial. Narrative only; no coded, repeatable limitation element.

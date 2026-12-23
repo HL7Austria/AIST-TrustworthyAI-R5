@@ -2,7 +2,7 @@ Profile: Trust_AIDevice
 Parent: Device 
 Id: trust-ai-device
 Title: "Trust AI System Device"
-Description: "A Device profile representing an AI system or software component, including system identification, versioning, intended purpose, and selected regulatory documentation metadata."
+Description: "A Device profile representing an AI system: the tool that is used, consisting of software and, where applicable, hardware. It includes system identification, versioning, intended purpose, and selected regulatory documentation metadata. A component inside the tool, for example a large language model from another company, is a separate Device that points to the tool with `Device.parent`."
 // =======================================================
 // 1. SYSTEM METADATA (SYS-01 (AI Act Annex IV | System Name & Version), SYS-02 (AI Act / GDPR | Manufacturer / Provider))
 // =======================================================
@@ -39,14 +39,15 @@ Description: "A Device profile representing an AI system or software component, 
 // SYS-02.1 SYS-02.2 (AI Act / GDPR | Manufacturer / Provider)
 // =======================================================
 * manufacturer 1..1 MS
-* manufacturer ^short = "Name of the AI manufacturer"
+* manufacturer ^short = "Name of the manufacturer (provider under the AI Act)"
 * manufacturer ^requirements = "GDPR Art. 13 / AI Act Annex IV | Manufacturer / Provider (SYS-02.1) | 1..1: accountability and identification of the provider"
 
-// Only an Organization can be the owner
+// Only an Organization can be the owner. The owner is the deployer, not the manufacturer.
 * owner only Reference(Trust_AIOrganization)
 * owner 1..1 MS
-* owner ^short = "Organization responsible for the AI system"
-* owner ^requirements = "GDPR Art. 13 / AI Act Annex IV | Manufacturer / Provider (SYS-02.2) | 1..1: the responsible organization and its contacts must be reachable from the AI system, for GDPR transparency and incident reporting"
+* owner ^short = "Organization that uses the AI system under its authority (deployer)"
+* owner ^comment = "The deployer under AI Act Art. 3(4), for example the hospital that runs the AI system. The manufacturer is stated in manufacturer, with its contact details in contact."
+* owner ^requirements = "Traceability chain | 1..1: names the organization that is responsible for the use of the AI system and for human oversight (AI Act Art. 26)"
 
 // =======================================================
 // CONFORMITY, STANDARDS AND CERTIFICATIONS (SYS-12 (AI Act Art. 17 | QMS Certification), SYS-07.2 (AI Act Art. 13 | Operational Context & Maintenance))

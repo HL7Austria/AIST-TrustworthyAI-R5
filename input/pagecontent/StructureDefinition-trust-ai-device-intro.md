@@ -22,7 +22,8 @@ This profile is part of the **Static System Context** layer. It implements the f
 |---|---|---|---|---|---|
 | [SYS-01.1](requirements.html#sys-011) | System Name | 1..1 | [`Device.name`](StructureDefinition-trust-ai-device-definitions.html#Device.name) | ✅ Covered |  |
 | [SYS-01.2](requirements.html#sys-012) | System Version | 1..1 | [`Device.version`](StructureDefinition-trust-ai-device-definitions.html#Device.version) | ✅ Covered |  |
-| [SYS-02.1](requirements.html#sys-021) | Manufacturer Name | 1..1 | [`Device.manufacturer`](StructureDefinition-trust-ai-device-definitions.html#Device.manufacturer), [`Device.owner`](StructureDefinition-trust-ai-device-definitions.html#Device.owner) | ✅ Covered | `owner` references the responsible Trust_AIOrganization. |
+| [SYS-02.1](requirements.html#sys-021) | Manufacturer Name | 1..1 | [`Device.manufacturer`](StructureDefinition-trust-ai-device-definitions.html#Device.manufacturer) | ✅ Covered |  |
+| [SYS-02.2](requirements.html#sys-022) | Manufacturer Contact Details | 1..* | [`Device.contact`](StructureDefinition-trust-ai-device-definitions.html#Device.contact) | ⚠️ Partial | Can be stated, but is not required. |
 | [SYS-03a](requirements.html#sys-03a) | EU Declaration of Conformity | 1..1 | [`Device.extension:conformityDeclaration`](StructureDefinition-trust-ai-device-definitions.html#Device.extension:conformityDeclaration) | ✅ Covered | Extension `trust-ai-conformity-reference` → DocumentReference of the declaration. Its content (Annex V) is out of scope; see the [extension page](StructureDefinition-trust-ai-conformity-reference.html). |
 | [SYS-03b.1](requirements.html#sys-03b1) | CE Marking Flag | 1..1 | [`Device.property:ceMark`](StructureDefinition-trust-ai-device-definitions.html#Device.property:ceMark) | ✅ Covered |  |
 | [SYS-03b.2](requirements.html#sys-03b2) | Notified Body ID | 0..1 | [`Device.property:notifiedBody`](StructureDefinition-trust-ai-device-definitions.html#Device.property:notifiedBody) | ✅ Covered |  |
@@ -36,3 +37,37 @@ This profile is part of the **Static System Context** layer. It implements the f
 | [LAW-04.1](requirements.html#law-041) | Third-Country Transfer Flag | 1..1 | [`Device.extension:dataTransfer`](StructureDefinition-trust-ai-device-definitions.html#Device.extension:dataTransfer) | ✅ Covered | Sub-extension `transferFlag`. |
 | [LAW-04.2](requirements.html#law-042) | Destination Country | 0..* | [`Device.extension:dataTransfer`](StructureDefinition-trust-ai-device-definitions.html#Device.extension:dataTransfer) | ✅ Covered | Sub-extension `destinationCountry` (ISO 3166). |
 {: .grid}
+
+### What the Device represents
+
+A Trust_AIDevice is the **AI system as the tool that is used**: the software and, where applicable, the hardware that belongs to it. It is the system with the intended purpose, the CE marking and the registration in the EU database.
+
+A **component** inside the tool, for example a large language model (LLM) from another company, is a separate `Device`. It points to the tool with `Device.parent`. A component does not have to conform to Trust_AIDevice, because it usually has no CE marking, declaration of conformity or EU database registration as a high-risk AI system of its own.
+
+The Provenance (`agent.who`) and the AuditEvent (`agent.who`, `source.observer`) always refer to the tool.
+
+FHIR R5 has no element on `Device` that lists its components. The usage chain from the tool to a component is therefore stated in the definitions: the tool refers to its `DeviceDefinition` (`Device.definition`), which names each component in `hasPart`. The two directions are:
+
+- **Tool → component:** `Device.definition` → `DeviceDefinition.hasPart` → `DeviceDefinition` of the component. It states which model, in which version, the tool uses.
+- **Component → tool:** `Device.parent`. The components of a tool can also be found with the search `Device?parent=[id]`.
+
+### Roles
+
+Up to three organizations stand behind an AI system. Which role an organization has follows from the element that names it. No extension or role code is needed.
+
+| Role | AI Act | Element | Example |
+|---|---|---|---|
+| **Manufacturer** of the AI system (German: *Hersteller*) | Provider of the AI system (*Anbieter*), Art. 3(3) | `manufacturer` (name) and `contact` (contact details) of the Trust_AIDevice; the organization can be linked with `DeviceDefinition.manufacturer` or as `author` of the [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html) | [ps-manufacturer](Organization-ps-manufacturer.html) |
+| **Deployer** (*Betreiber*) | Deployer, Art. 3(4), with the obligations of Art. 26 | `owner` of the Trust_AIDevice | [ps-deployer](Organization-ps-deployer.html) |
+| **Provider of a component**, for example an LLM (*Anbieter*) | Provider of the general-purpose AI model, Art. 3(3) and (63) | `manufacturer`, `contact` and `owner` of the component Device; also `DeviceDefinition.manufacturer` | [ps-llm-provider](Organization-ps-llm-provider.html) |
+{: .grid}
+
+`Device.owner` is the organization that is responsible for the Device. For the AI system in use, this is the deployer. For a component, it is the company that provides and maintains it.
+
+The same organization can have more than one role, for example a hospital that develops its own AI system.
+
+The AI Act uses *operator* as a general term for providers, deployers and others (Art. 3(8)). This IG therefore says *deployer* for the organization that uses the system.
+
+### Example
+
+[Use Case 3](use_case3.html) shows the usage chain and the roles with 2 Devices and 3 Organizations.

@@ -54,6 +54,8 @@ pages:
     title: Use Case 1 - AI-supported Risk evaluation
   use_case2.md:
     title: Use Case 2 - AI-generated Diagnostic Report
+  use_case3.md:
+    title: Use Case 3 - AI System with a Component
   requirements.md:
     title: Requirements Traceability
   profiles.md:
@@ -101,6 +103,7 @@ menu:
     Use Cases & Examples: use_case_overview.html
     Use Case 1: use_case1.html
     Use Case 2: use_case2.html
+    Use Case 3: use_case3.html
     Requirements Traceability: requirements.html
 
   Implementation:
@@ -116,12 +119,13 @@ menu:
 
   Artifacts:
     All Artifacts: artifacts.html
-    Resource Profiles: artifacts.html#3
-    Extension Definitions: artifacts.html#4
-    Value Sets: artifacts.html#5
-    Code Systems: artifacts.html#6
+    Resource Profiles: artifacts.html#4
+    Extension Definitions: artifacts.html#5
+    Value Sets: artifacts.html#6
+    Code Systems: artifacts.html#7
     Example Generalized Scenario: artifacts.html#1
     Example Specialized Scenario: artifacts.html#2
+    Example AI System with a Component: artifacts.html#3
 
 # ╭───────────────────────────Less Common Implementation Guide Properties──────────────────────────╮
 # │  Uncomment the properties below to configure additional properties on the ImplementationGuide  │
@@ -263,6 +267,19 @@ groups:
       - Observation/sc-04-correction-exp-corrected-clinical-observation-001
       - Communication/sc-04-correction-exp-patient-explanation-001
       - Provenance/example-secondary-use-provenance
+  usage-chain:
+    name: AI System with a Component Scenario
+    description: Example of an AI system that uses a component from another company, with 2 Devices and 3 Organizations.
+    resources:
+      - Device/ps-summary-generator
+      - Device/ps-language-model
+      - DeviceDefinition/ps-summary-generator-definition
+      - DeviceDefinition/ps-language-model-definition
+      - Organization/ps-llm-provider
+      - Organization/ps-manufacturer
+      - Organization/ps-deployer
+      - DocumentReference/ps-model-card
+      - DocumentReference/ps-conformity-declaration
 
 #
 #

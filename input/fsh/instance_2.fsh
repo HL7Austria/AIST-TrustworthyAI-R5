@@ -37,7 +37,7 @@ Instance: dr-organization
 InstanceOf: Trust_AIOrganization
 Usage: #example
 Title: "Organization: Example Diagnostic Center"
-Description: "The diagnostic center that owns and operates the AI system used to generate the diagnostic report."
+Description: "The diagnostic center that uses the AI system to generate the diagnostic report (deployer)."
 * active = true
 * name = "Example Diagnostic Center"
 * contact[officialContact].telecom[0].system = #email

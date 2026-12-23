@@ -15,7 +15,7 @@ Use Case 2 demonstrates the **generalized AI output** approach of this IG. Not e
 
 The AI involvement is recorded directly on the output resource: the DiagnosticReport carries a `meta.security` tag with the code `ai-generated` from the [Trust AI Involvement Code System](CodeSystem-trust-ai-involvement-cs.html), the resource-independent marking defined by the [TrustAIData](StructureDefinition-trust-ai-data.html) profile. All further transparency information is attached through the same profiles as in the specialized use case:
 
-1. **Static System Context:** the AI system ([Trust_AIDevice](StructureDefinition-trust-ai-device.html)) is owned by the responsible organization and references its model card and EU conformity declaration.
+1. **Static System Context:** the AI system ([Trust_AIDevice](StructureDefinition-trust-ai-device.html)) names its manufacturer and the diagnostic center that uses it (deployer), and references its model card and EU conformity declaration.
 2. **AI Output Context:** the provenance record documents the input observation, the AI system as agent, the GDPR legal basis (Art. 6(1)(d) and Art. 9(2)(h)), primary use, the case-specific indication "diagnostic support" and that no automated decision was made. The audit event records the generation of the report.
 3. **Clinical Decision Context:** a human reviewer validates the AI-generated report, and a patient-facing communication informs the patient that the report was generated with AI support and reviewed by a clinician.
 
@@ -32,7 +32,7 @@ The following resources represent Use Case 2 in this IG. All of them belong to t
 | Static System Context | AI System | [Trust_AIDevice](StructureDefinition-trust-ai-device.html) | [dr-ai-device](Device-dr-ai-device.html) |
 | Static System Context | Model Card | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html) | [dr-model-card](DocumentReference-dr-model-card.html) |
 | Static System Context | Declaration of Conformity | – | [conformity-declaration-2](DocumentReference-conformity-declaration-2.html) |
-| Static System Context | Responsible Organization | [Trust_AIOrganization](StructureDefinition-trust-ai-organization.html) | [dr-organization](Organization-dr-organization.html) |
+| Static System Context | Deployer | [Trust_AIOrganization](StructureDefinition-trust-ai-organization.html) | [dr-organization](Organization-dr-organization.html) |
 | AI Output Context | AI Output | DiagnosticReport, tagged as described by [TrustAIData](StructureDefinition-trust-ai-data.html) | [dr-ai-diagnostic-report](DiagnosticReport-dr-ai-diagnostic-report.html) |
 | AI Output Context | Execution Trace | [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html) | [dr-ai-audit-event](AuditEvent-dr-ai-audit-event.html) |
 | AI Output Context | Provenance | [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html) | [dr-ai-provenance](Provenance-dr-ai-provenance.html) |

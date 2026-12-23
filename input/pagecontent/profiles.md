@@ -22,12 +22,12 @@ These profiles describe the AI system, responsible organizations, and technical 
 
 ### [Trust_AIDevice](StructureDefinition-trust-ai-device.html) (Device)
 
-Represents the AI system as an identifiable and versioned system component.
+Represents the AI system as the tool that is used (software and, where applicable, hardware). A component inside it, for example a large language model, is a separate `Device` that points to the tool with `parent`. How the manufacturer, the deployer and the provider of a component are told apart is explained on the [profile page](StructureDefinition-trust-ai-device.html#roles).
 
 It includes metadata such as:
 
 - system name and version
-- manufacturer and owning organization
+- manufacturer (provider) and deployer
 - EU database registration number
 - CE marking and notified body
 - intended purpose and target population

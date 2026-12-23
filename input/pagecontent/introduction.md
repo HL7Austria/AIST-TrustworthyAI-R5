@@ -35,7 +35,7 @@ The requirements are refined into three logical data models, one per architectur
 | Clinical Decision Context | 9 | [Trust_AIHumanOversightAssessment](StructureDefinition-trust-ai-human-oversight.html), [Trust_AIPractitioner](StructureDefinition-trust-ai-practitioner.html), [Trust_AIPatientExplanation](StructureDefinition-trust-ai-patient-explanation.html) |
 {: .grid}
 
-53 of the 61 attributes are fully covered by a dedicated profile element and 8 are partially covered.
+52 of the 61 attributes are fully covered by a dedicated profile element and 9 are partially covered.
 
 The complete requirements matrix, the logical data models, the element-level mapping, and the open points are on the **[Requirements Traceability](requirements.html)** page. Each profile page also lists the requirements it implements.
 

@@ -31,7 +31,7 @@ The following resources represent Use Case 1 in this IG. The examples are taken 
 | Static System Context | AI System | [Trust_AIDevice](StructureDefinition-trust-ai-device.html) | [device-riskassist-ai](Device-device-riskassist-ai.html) |
 | Static System Context | Model Card | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html) | [modelcard-riskassist-ai](DocumentReference-modelcard-riskassist-ai.html) |
 | Static System Context | Manufacturer | [Trust_AIOrganization](StructureDefinition-trust-ai-organization.html) | [organization-examplemed](Organization-organization-examplemed.html) |
-| Static System Context | Operator | [Trust_AIOrganization](StructureDefinition-trust-ai-organization.html) | [organization-examplehospital](Organization-organization-examplehospital.html) |
+| Static System Context | Deployer | [Trust_AIOrganization](StructureDefinition-trust-ai-organization.html) | [organization-examplehospital](Organization-organization-examplehospital.html) |
 | AI Output Context | AI Output | [Trust_AIObservation](StructureDefinition-trust-ai-observation.html) | [sc-02-validation-ai-observation-risk-001](Observation-sc-02-validation-ai-observation-risk-001.html) |
 | AI Output Context | Execution Trace | [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html) | [sc-02-validation-audit-event-ai-execution-001](AuditEvent-sc-02-validation-audit-event-ai-execution-001.html) |
 | AI Output Context | Provenance | [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html) | [sc-02-validation-provenance-ai-output-001](Provenance-sc-02-validation-provenance-ai-output-001.html) |

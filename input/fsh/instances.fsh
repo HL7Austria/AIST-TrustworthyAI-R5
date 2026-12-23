@@ -37,8 +37,8 @@ Description: "The fictional internal medicine specialist responsible for reviewi
 Instance: organization-examplehospital
 InstanceOf: Trust_AIOrganization
 Usage: #example
-Title: "Operator Organization: Example Hospital"
-Description: "The fictional healthcare organization operating the AI system."
+Title: "Deployer Organization: Example Hospital"
+Description: "The fictional healthcare organization that uses the AI system (deployer)."
 * active = true
 * type[0].text = "healthcare-provider"
 * name = "Example Hospital"

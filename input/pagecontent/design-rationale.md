@@ -42,6 +42,7 @@ These constraints are not taken from the matrix. They make sure that the links o
 | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html) | `date` | 0..1 → 1..1 | Shows which version of the documentation was valid when an output was generated. |
 | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html) | `content.attachment.title`, `contentType` | 0..1 → 1..1 | The documentation is referenced by URL (SYS-05); title and content type let a reader open it. |
 | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html) | `content.attachment.data` | 0..1 → 0..0 | The documentation is referenced, not embedded, so the maintained version at the URL stays the only source. |
+| [Trust_AIDevice](StructureDefinition-trust-ai-device.html) | `owner` | 0..1 → 1..1, only Trust_AIOrganization | Names the deployer, who is responsible for the use of the AI system and for human oversight (AI Act Art. 26). |
 | [Trust_AIOrganization](StructureDefinition-trust-ai-organization.html) | `name` | 0..1 → 1..1 | Names the legal entity that is accountable for the AI system. |
 {: .grid}
 
@@ -101,6 +102,7 @@ In these cases the profile cardinality differs from the logical data model. They
 
 | Attribute | Matrix | Profile |
 |---|---|---|
+| [SYS-02.2](requirements.html#sys-022) Manufacturer Contact Details | 1..* | `Device.contact` 0..* (as in base FHIR) |
 | [SYS-08](requirements.html#sys-08) DPO Contact Details | 1..1 | `Organization.contact:dpo` 0..1 (GDPR Art. 13(1)(b) requires it only where a DPO is designated) |
 | [SYS-10.1](requirements.html#sys-101) Execution Period | 1..1 | `AuditEvent.occurred[x]` 0..1 (start and end are required only if the period is present) |
 | [SYS-12](requirements.html#sys-12) QMS Certification | 1..1 | `Device.conformsTo` 0..* |
