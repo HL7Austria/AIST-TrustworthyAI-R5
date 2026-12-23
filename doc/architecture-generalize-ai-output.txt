@@ -13,6 +13,8 @@ flowchart LR
     Provenance("Trust_AIProvenance") -- target --> AIOutput
     Provenance -- "agent.who" --> Device
     Provenance -- "entity.what" --> Input["Input Data<br>e.g. Observation"]
+    Provenance -- "authorization[consent]" --> Consent("Trust_AIConsent")
+    Consent -- subject --> Patient
     Oversight("Trust_AIHumanOversightAssessment") -- artifactReference --> AIOutput
     Oversight -- "content.author" --> Role
     Comm("Trust_AIPatientExplanation") -- sender --> Role
@@ -35,6 +37,7 @@ flowchart LR
      Oversight:::actor
      Comm:::actor
      Patient:::data
+     Consent:::data
     classDef actor fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#000
     classDef device fill:#e8f5e9,stroke:#388e3c,stroke-width:2px,color:#000
     classDef data fill:#fff9c4,stroke:#fbc02d,stroke-width:2px,color:#000

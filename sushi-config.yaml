@@ -207,6 +207,8 @@ groups:
       - AuditEvent/dr-ai-audit-event
       - ArtifactAssessment/dr-human-assessment
       - Communication/dr-patient-communication
+      - Consent/consent-ai-training-optout
+      - Consent/consent-ai-primary-use-optout
   spezialized:
     name: Specialized AI Output Scenario
     description: Example of how a specialized AI output profile such as Trust_AIObservation can be used.

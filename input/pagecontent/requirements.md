@@ -19,9 +19,9 @@ Status legend:
 | Layer | Attributes | ✅ Covered | ⚠️ Partial | ❌ Not modelled |
 |---|---|---|---|---|
 | Static System Context | 37 | 31 | 6 | 0 |
-| AI Output Context | 13 | 11 | 1 | 1 |
+| AI Output Context | 13 | 12 | 1 | 0 |
 | Clinical Decision Context (Human-in-the-Loop) | 9 | 7 | 2 | 0 |
-| **Total** | **59** | **49** | **9** | **1** |
+| **Total** | **59** | **50** | **9** | **0** |
 {: .grid}
 
 ### Requirements Matrix
@@ -64,7 +64,7 @@ High-level documentation requirements derived from the legal sources.
 | <a name="req-law-02"></a>**LAW-02** | Legal | GDPR Art. 22 | Automated Decision Flag | A Boolean flag indicating if the decision was made solely by the AI without human intervention. | Dynamic | [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html)<br/>_Details:_ [LAW-02](#law-02) | ✅ Covered |
 | <a name="req-law-03"></a>**LAW-03** | Legal | EHDS Art. 51 / 52 | Data Provenance (Primary/Secondary) | Flag indicating if input data is primary or secondary use | Dynamic | [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html)<br/>_Details:_ [LAW-03.1](#law-031), [LAW-03.2](#law-032) | ✅ Covered |
 | <a name="req-law-04"></a>**LAW-04** | Legal | GDPR Art. 13(1)(f) / Art. 44 | Third-Country Data Transfer | Flag/location indicating if data leaves the EU. | Static | [Trust_AIDevice](StructureDefinition-trust-ai-device.html)<br/>_Details:_ [LAW-04.1](#law-041), [LAW-04.2](#law-042) | ✅ Covered |
-| <a name="req-law-05"></a>**LAW-05** | Legal | EHDS Art 71 | Patient Opt-Out Flag | Indicates if the specific patient has opted out of secondary use for their data. | Dynamic | —<br/>_Details:_ [LAW-05](#law-05) | ❌ Not modelled |
+| <a name="req-law-05"></a>**LAW-05** | Legal | EHDS Art 71 | Patient Opt-Out Flag | Indicates if the specific patient has opted out of secondary use for their data. | Dynamic | [Trust_AIConsent](StructureDefinition-trust-ai-consent.html)<br/>_Details:_ [LAW-05](#law-05) | ✅ Covered |
 | <a name="req-law-06"></a>**LAW-06** | Legal | GDPR Art. 13(2) | Data Retention Period | How long the generated data/images will be stored before deletion. | Static | [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html)<br/>_Details:_ [LAW-06](#law-06) | ✅ Covered |
 | <a name="req-law-07"></a>**LAW-07** | Legal | AI Act Art. 86 | Right to Explanation | Flag indicating if the patient requested or was provided an individual explanation. | Dynamic | [Trust_AIPatientExplanation](StructureDefinition-trust-ai-patient-explanation.html)<br/>_Details:_ [LAW-07.1](#law-071), [LAW-07.2](#law-072), [LAW-07.3](#law-073) | ⚠️ Partial |
 | <a name="req-law-08"></a>**LAW-08** | Legal | AI Act Art. 12(3) | Log Integrity | Operation/Monitoring Log | Dynamic | [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html)<br/>_Details:_ [LAW-08](#law-08) | ⚠️ Partial |
@@ -122,7 +122,7 @@ Profiles in this layer: [Trust_AIDevice](StructureDefinition-trust-ai-device.htm
 
 #### AI Output Context
 
-Profiles in this layer: [TrustAIData](StructureDefinition-trust-ai-data.html), [Trust_AIObservation](StructureDefinition-trust-ai-observation.html), [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html), [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html).
+Profiles in this layer: [TrustAIData](StructureDefinition-trust-ai-data.html), [Trust_AIObservation](StructureDefinition-trust-ai-observation.html), [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html), [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html), [Trust_AIConsent](StructureDefinition-trust-ai-consent.html).
 
 | ID | Logical Attribute | Card. | Description / Value Set | Rationale | FHIR Mapping | Status |
 |---|---|---|---|---|---|---|
@@ -136,7 +136,7 @@ Profiles in this layer: [TrustAIData](StructureDefinition-trust-ai-data.html), [
 | <a name="law-02"></a>**LAW-02** | Automated Decision Flag | 1..1 | A flag indicating if the decision was made solely by the AI without human intervention. | Tracking automated decision-making restrictions, safeguarding fundamental rights. | [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html): [`Provenance.extension:automatedDecision`](StructureDefinition-trust-ai-provenance-definitions.html#Provenance.extension:automatedDecision)<br/>_Extension `automated-decision-flag`._ | ✅ Covered |
 | <a name="law-031"></a>**LAW-03.1** | Provenance Category | 1..1 | Value Set: Primary Care, Secondary Use. | EHDS data origin tracking, context separation. | [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html): [`Provenance.extension:usageCategory`](StructureDefinition-trust-ai-provenance-definitions.html#Provenance.extension:usageCategory)<br/>_UsageCategoryVS._ | ✅ Covered |
 | <a name="law-032"></a>**LAW-03.2** | Data Permit Reference | 0..1 | The unique ID of the permit issued by a Health Data Access Body (only required if Provenance is 'Secondary Use'). | Legal authorization tracking for secondary use of health data. | [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html): [`Provenance.extension:dataPermit`](StructureDefinition-trust-ai-provenance-definitions.html#Provenance.extension:dataPermit)<br/>_Complemented by `secondaryUsePurpose`._ | ✅ Covered |
-| <a name="law-05"></a>**LAW-05** | Patient Opt-Out Flag | 1..1 | Indicates if the specific patient has opted out of secondary use for their data. | Patient autonomy, enforcement of EHDS opt-out rights. | —<br/>_The Consent profile was removed; the patient opt-out is currently not represented._ | ❌ Not modelled |
+| <a name="law-05"></a>**LAW-05** | Patient Opt-Out Flag | 1..1 | Indicates if the specific patient has opted out of secondary use for their data. | Patient autonomy, enforcement of EHDS opt-out rights. | [Trust_AIConsent](StructureDefinition-trust-ai-consent.html): [`Consent.decision`](StructureDefinition-trust-ai-consent-definitions.html#Consent.decision), [`Consent.provision`](StructureDefinition-trust-ai-consent-definitions.html#Consent.provision)<br/>_`decision` is the default for the scope in `regulatoryBasis`; each `provision` is an exception for a purpose, period or data (situational opt-out). Linked from [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html) `authorization:consent`._ | ✅ Covered |
 | <a name="law-08"></a>**LAW-08** | Log Integrity | 1..1 | Verification hash or cryptographic signature to ensure logs have not been tampered with. | Tamper-proof logging, ensuring accountability and non-repudiation. | [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html): [`AuditEvent.extension:logIntegrity`](StructureDefinition-trust-ai-machine-execution-audit-event-definitions.html#AuditEvent.extension:logIntegrity)<br/>_Extension `trust-ai-log-integrity` is 0..1, while the matrix requires 1..1._ | ⚠️ Partial |
 | <a name="law-09"></a>**LAW-09** † | AI Involvement Marking | 1..* | Value Set: TrustAIInvolvementVS (how an AI system was involved in the resource content). | Detectability of AI-generated content, transparency towards clinicians and patients. | [TrustAIData](StructureDefinition-trust-ai-data.html): [`meta.security:aiInvolvement`](StructureDefinition-trust-ai-data-definitions.html#Resource.meta.security:aiInvolvement)<br/>[Trust_AIObservation](StructureDefinition-trust-ai-observation.html): [`Observation.interpretation:aiGeneratedFlag`](StructureDefinition-trust-ai-observation-definitions.html#Observation.interpretation:aiGeneratedFlag)<br/>_Security label for any resource type; the specialized Observation also carries the flag in `interpretation`._ | ✅ Covered |
 {: .grid}
@@ -168,7 +168,6 @@ The following attributes of the logical models are only partially covered or not
 - **QUAL-03** (Data Quality Label): ⚠️ Partial. Sub-extension `dataQuality` is 0..*, while the matrix requires 1..1.
 - **RISK-02.1** (Health/Safety Risks): ⚠️ Partial. Narrative summary only.
 - **RISK-02.2** (Fundamental Rights Risks): ⚠️ Partial. Narrative summary only.
-- **LAW-05** (Patient Opt-Out Flag): ❌ Not modelled. The Consent profile was removed; the patient opt-out is currently not represented.
 - **LAW-08** (Log Integrity): ⚠️ Partial. Extension `trust-ai-log-integrity` is 0..1, while the matrix requires 1..1.
 - **HL-03.2** (Intervention Rationale): ⚠️ Partial. The conditional 1..1 (for override) is not yet enforced by an invariant.
 - **LAW-07.1** (Explanation Requested Flag): ⚠️ Partial. `about` identifies the decision to be explained; an explicit "explanation requested" flag is not modelled.

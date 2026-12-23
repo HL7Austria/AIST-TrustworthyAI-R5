@@ -639,3 +639,57 @@ Title: "Trust AI Audit Entity Role Value Set"
 Description: "Roles of entities involved in an AI execution audit event."
 
 * include codes from system TrustAIAuditEntityRoleCodeSystem
+
+
+// ============================================================================
+// AI CONSENT (patient opt-out, LAW-05)
+// Used in: Trust_AIConsent and Trust_AIProvenance.authorization[consent]
+// ============================================================================
+
+CodeSystem: TrustAIConsentCategoryCodeSystem
+Id: trust-ai-consent-category-cs
+Title: "Trust AI Consent Category Code System"
+Description: "Codes identifying a patient's declaration on the use of their electronic health data."
+
+* ^status = #active
+* ^experimental = false
+* ^caseSensitive = true
+
+* #health-data-use-preference "Health Data Use Preference"
+    "A patient's declaration of which use of their electronic health data they allow or forbid, in primary or secondary use, for example an opt-out from the use of their data to train AI systems."
+
+
+CodeSystem: TrustAIConsentRegulatoryBasisCodeSystem
+Id: trust-ai-consent-regulatory-basis-cs
+Title: "Trust AI Consent Regulatory Basis Code System"
+Description: "Codes for the regulatory scope of a patient's health data use preference: primary or secondary use under the European Health Data Space Regulation. The codes do not state whether the patient has opted out."
+
+* ^status = #active
+* ^experimental = false
+* ^caseSensitive = true
+
+* #ehds-secondary-use "EHDS Secondary Use"
+    "The preference concerns secondary use under the European Health Data Space Regulation, where natural persons have the right to opt out (Art. 71). Whether the patient has opted out is stated in Consent.decision and Consent.provision, not by this code."
+* #ehds-primary-use "EHDS Primary Use"
+    "The preference concerns primary use under the European Health Data Space Regulation, where an opt-out is available only if Member State law provides it (Art. 10). Whether the patient has opted out is stated in Consent.decision and Consent.provision, not by this code."
+
+
+ValueSet: TrustAIConsentRegulatoryBasisVS
+Id: trust-ai-consent-regulatory-basis-vs
+Title: "Trust AI Consent Regulatory Basis Value Set"
+Description: "Regulatory scope of a patient's preference on the processing of their electronic health data by or for AI systems. The codes do not state whether the patient has opted out."
+
+* ^status = #active
+* ^experimental = false
+* include codes from system TrustAIConsentRegulatoryBasisCodeSystem
+
+
+ValueSet: TrustAIConsentPurposeVS
+Id: trust-ai-consent-purpose-vs
+Title: "Trust AI Consent Purpose Value Set"
+Description: "Purposes a patient can allow or forbid in a health data use preference: primary or secondary use, and the purposes of secondary use."
+
+* ^status = #active
+* ^experimental = false
+* include codes from system UsageCategoryCodeSystem
+* include codes from system SecondaryUsePurposeCodeSystem

@@ -31,11 +31,11 @@ The requirements are refined into three logical data models, one per architectur
 | Layer | Logical attributes | Implemented by |
 |---|---|---|
 | Static System Context | 37 | [Trust_AIDevice](StructureDefinition-trust-ai-device.html), [Trust_AIOrganization](StructureDefinition-trust-ai-organization.html), [Trust_AIModelCard](StructureDefinition-trust-ai-model-card.html) |
-| AI Output Context | 13 | [TrustAIData](StructureDefinition-trust-ai-data.html), [Trust_AIObservation](StructureDefinition-trust-ai-observation.html), [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html), [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html) |
+| AI Output Context | 13 | [TrustAIData](StructureDefinition-trust-ai-data.html), [Trust_AIObservation](StructureDefinition-trust-ai-observation.html), [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html), [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html), [Trust_AIConsent](StructureDefinition-trust-ai-consent.html) |
 | Clinical Decision Context | 9 | [Trust_AIHumanOversightAssessment](StructureDefinition-trust-ai-human-oversight.html), [Trust_AIPractitioner](StructureDefinition-trust-ai-practitioner.html), [Trust_AIPatientExplanation](StructureDefinition-trust-ai-patient-explanation.html) |
 {: .grid}
 
-49 of the 59 attributes are fully covered by a dedicated profile element and 9 are partially covered. One, the patient opt-out flag (LAW-05), is not yet modelled.
+50 of the 59 attributes are fully covered by a dedicated profile element and 9 are partially covered.
 
 The complete requirements matrix, the logical data models, the element-level mapping, and the open points are on the **[Requirements Traceability](requirements.html)** page. Each profile page also lists the requirements it implements.
 
@@ -44,7 +44,7 @@ The complete requirements matrix, the logical data models, the element-level map
 The Implementation Guide is organized into three architectural layers:
 
 - **Static System Context**: the AI system, the responsible organizations, and the model card
-- **AI Output Context**: the AI-generated output, its provenance and legal processing context, and the execution audit trail
+- **AI Output Context**: the AI-generated output, its provenance and legal processing context, the execution audit trail, and the patient's health data use preference
 - **Clinical Decision Context**: human oversight of the output, the reviewer's role and qualification, and the patient-facing explanation
 
 Detailed descriptions of all profiles are available on the **[Profiles](profiles.html)** page.

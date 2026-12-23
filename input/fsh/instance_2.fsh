@@ -158,6 +158,8 @@ Description: "The provenance record describing how and under what legal basis th
     GDPRArt6CodeSystem#gdpr-art-6-1-d
 * authorization[gdprArt9Condition].concept.coding =
     GDPRArt9CodeSystem#gdpr-art-9-2-h
+* authorization[consent].concept.coding = TrustAIConsentCategoryCodeSystem#health-data-use-preference "Health Data Use Preference"
+* authorization[consent].reference = Reference(consent-ai-training-optout)
 * agent[0].who = Reference(dr-ai-device)
 * entity[0].role = #source
 * entity[0].what = Reference(dr-input-observation)

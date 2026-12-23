@@ -36,7 +36,8 @@ Description: "A Provenance profile linking an AI-generated output to the contrib
 
 * authorization contains 
     gdprArt6Basis  1..1 MS and 
-    gdprArt9Condition  1..1 MS
+    gdprArt9Condition  1..1 MS and
+    consent 0..* MS
 
 // LAW-01a (Article 6 | Legal Basis (General))
 * authorization[gdprArt6Basis].reference 0..0
@@ -63,6 +64,18 @@ Description: "A Provenance profile linking an AI-generated output to the contrib
 * authorization[gdprArt9Condition] ^binding.description = "Required: GDPR Art. 9(2)(a)-(j) lists the conditions for processing special categories of personal data exhaustively."
 * authorization[gdprArt9Condition] ^short = "Condition under GDPR Article 9 for processing health data"
 * authorization[gdprArt9Condition] ^requirements = "GDPR Art. 9(2) | Health Data Exception (LAW-01b) | 1..1: lawfulness of processing health data as a special category of personal data"
+
+// LAW-05 (EHDS Art. 71 | Patient Opt-Out Flag)
+* authorization[consent].concept 1..1
+* authorization[consent].concept.coding 1..*
+* authorization[consent].concept.coding.system = "http://example.org/fhir/trust-ai-transparency/CodeSystem/trust-ai-consent-category-cs"
+* authorization[consent].concept.coding.code = #health-data-use-preference
+* authorization[consent].concept ^requirements = "Traceability chain | concept 1..1, fixed code: identifies the authorization as the patient's health data use preference, so the slice can be told apart by its code system"
+* authorization[consent].reference 1..1
+* authorization[consent] only CodeableReference(Trust_AIConsent)
+* authorization[consent].reference ^requirements = "Traceability chain | 1..1, only Trust_AIConsent: points to the documented preference"
+* authorization[consent] ^short = "Patient's health data use preference that applied, where documented"
+* authorization[consent] ^requirements = "EHDS Art 71 | Patient Opt-Out Flag (LAW-05) | 0..*: names the patient's health data use preference that applied to this processing; optional, because a preference is not always declared and is not required in primary use"
 
 // =======================================================
 // 3. AGENT (The Machine)

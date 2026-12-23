@@ -9,6 +9,7 @@ The Implementation Guide defines profiles covering the complete lifecycle of AI-
 | AI Output Context | [Trust_AIObservation](StructureDefinition-trust-ai-observation.html) | Observation |
 | AI Output Context | [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html) | Provenance |
 | AI Output Context | [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html) | AuditEvent |
+| AI Output Context | [Trust_AIConsent](StructureDefinition-trust-ai-consent.html) | Consent |
 | Clinical Decision Context | [Trust_AIHumanOversightAssessment](StructureDefinition-trust-ai-human-oversight.html) | ArtifactAssessment |
 | Clinical Decision Context | [Trust_AIPractitioner](StructureDefinition-trust-ai-practitioner.html) | Practitioner |
 | Clinical Decision Context | [Trust_AIPatientExplanation](StructureDefinition-trust-ai-patient-explanation.html) | Communication |
@@ -82,6 +83,10 @@ Documents the data lineage and the legal processing context of an AI output:
 ### [Trust_AIAuditEvent](StructureDefinition-trust-ai-machine-execution-audit-event.html) (AuditEvent)
 
 Documents the technical execution of the AI system: the execution period, the AI system as source and agent, the generated output, any reference databases used, and an optional integrity signature of the log entry.
+
+### [Trust_AIConsent](StructureDefinition-trust-ai-consent.html) (Consent)
+
+Documents the patient's situational preference on the processing of their data by or for AI systems, in particular the opt-out from secondary use under the EHDS (for example, no training of AI systems with their data). `decision` is the default for the scope given in `regulatoryBasis`, and each `provision` is an exception for a purpose, a period or specific data. A [Trust_AIProvenance](StructureDefinition-trust-ai-provenance.html) can name the preference that applied in `authorization:consent`. In primary use, documenting a preference is optional.
 
 ---
 
