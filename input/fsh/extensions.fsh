@@ -160,7 +160,7 @@ Context: DocumentReference
 * extension[SecondaryUsePurpose].value[x] 1..1
 * extension[SecondaryUsePurpose].value[x] ^requirements = "Extension structure | 1..1: a simple extension carries its information only in the value, so the value is required"
 * extension[SecondaryUsePurpose].valueCodeableConcept from SecondaryUsePurposeVS (required)
-* extension[SecondaryUsePurpose].valueCodeableConcept ^binding.description = "Required: EHDS Art. 53(1)(a)-(h) lists the purposes of secondary use exhaustively; other purposes are not permitted."
+* extension[SecondaryUsePurpose].valueCodeableConcept ^binding.description = "Required: EHDS Art. 53(1)(a)-(f) lists the purposes of secondary use exhaustively; other purposes are not permitted. The two sub-purposes of point (e), development and innovation (i) and algorithms (ii), have their own codes."
 
 
 // Used in: Trust_AIModelCard.extension[privacy]
@@ -233,7 +233,7 @@ Context: Provenance
 * value[x] 1..1
 * value[x] ^requirements = "Extension structure | 1..1: a simple extension carries its information only in the value, so the value is required"
 * valueCodeableConcept from SecondaryUsePurposeVS (required)
-* valueCodeableConcept ^binding.description = "Required: EHDS Art. 53(1)(a)-(h) lists the purposes of secondary use exhaustively; other purposes are not permitted."
+* valueCodeableConcept ^binding.description = "Required: EHDS Art. 53(1)(a)-(f) lists the purposes of secondary use exhaustively; other purposes are not permitted. The two sub-purposes of point (e), development and innovation (i) and algorithms (ii), have their own codes."
 
 
 // Used in: Trust_AIProvenance
